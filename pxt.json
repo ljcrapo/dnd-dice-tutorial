@@ -1,0 +1,14 @@
+{
+    "name": "dnd-dice-tutorial",
+    "description": "MakeCode Arcade tutorial that builds a D&D dice rolling simulation",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "main.ts"
+    ],
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj"
+}
