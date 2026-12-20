@@ -6,7 +6,8 @@
     },
     "files": [
         "art.ts",
-        "main.ts"
+        "main.ts",
+        "README.md"
     ],
     "supportedTargets": [
         "arcade"

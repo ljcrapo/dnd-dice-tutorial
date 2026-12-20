@@ -10,5 +10,5 @@ tutorial markdown is written last, from the known-good staged code.
 - [x] Stage 3: dice art (`art.ts`) + sprite carousel selection
 - [x] Stage 4: roll animations from sprite sheets
 - [x] Stage 5: d% percentile roll (two d10s, 00+0 = 100)
-- [ ] Tutorial: README.md with `@activities true`, typescript snippets
+- [x] Tutorial: README.md with `@activities true`, typescript snippets
 - [ ] Final pass: build check, CLAUDE.md status update
