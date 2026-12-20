@@ -33,9 +33,16 @@ D&D dice rolling simulation.
      animation work, since it lands after those activities.
 
 - Controls: left/right scroll the carousel, A rolls (and enters roll mode),
-  B returns to selection. Structure: a single tutorial file using
-  `### @activities true` (not a skillmap). No sound/roll-history polish yet —
-  possible future additions.
+  B returns to selection. No sound/roll-history polish yet — possible future
+  additions.
+- Structure: **five separate tutorials** (`tutorials/src/level{1..5}.md`),
+  one per level, each with a ```` ```template ```` of the previous level's
+  finished code and a "Start Level N+1" link in its closing dialog.
+  `### @activities true` was tried first and abandoned: verified in pxt
+  source (Dec 2026) that the modern tutorial UI never displays activities —
+  `tutorialActivityInfo` is only consumed by the legacy layout
+  (`?tutorialview=old`); in today's Arcade an activities tutorial renders as
+  one flat step sequence. The docs overstate the feature.
 
 ## Current state (Dec 2026)
 
@@ -48,18 +55,25 @@ git history (one commit per stage, each a tutorial activity's end state).
   d10 kite/green, d12 pentagon/light-blue, d20 hexagon/purple, d10tens
   kite/pink). Names and roll numbers are printed on face clones at runtime,
   so the art has no baked-in text.
-- `tutorial-src.md` — the editable tutorial (5 activities, ```typescript
-  snippets, `//ART_GOES_HERE` marker). `tools/build-tutorial.js` splices
-  `art.ts` into its ```customts block to produce `README.md` (~87 KB,
-  under the 128 KB limit). **Edit tutorial-src.md, never README.md.**
-- Test the tutorial by pasting README.md into https://makecode.com/tutorial-tool
-  (target: Arcade). It is self-contained thanks to the customts art.
+- `tutorials/src/level{1..5}.md` — the editable tutorials (```typescript
+  snippets; placeholders `//TEMPLATE_GOES_HERE`, `//ART_GOES_HERE` in
+  levels 3-5, `%NEXT_LEVEL_URL%` in levels 1-4). **Edit these, never the
+  files in `tutorials/built/`.**
+- `tutorials/templates/level{2..5}.ts` — starter code per level = the
+  previous stage's finished `main.ts` (originally extracted from the stage
+  commits). If the game code changes, update these to match.
+- `tools/build-tutorial.js [N]` splices templates + art + next-level URLs
+  (from `tools/share-urls.json`) into `tutorials/built/levelN.md`.
+- `README.md` is a plain human readme with the level links.
 ## Publishing (verified against pxt source, Dec 2026)
 
-- Live test share: run `node tools/share.js` — publishes the project as an
-  anonymous MakeCode share and prints the tutorial URL. Each run makes a NEW
-  immutable share (re-run after any change). Current share (Dec 19 2026):
-  https://arcade.makecode.com/#tutorial:https://makecode.com/_LWTfAj9ccYoP
+- Publish: `node tools/share.js <level>` pushes `tutorials/built/levelN.md`
+  as an anonymous MakeCode share and records the tutorial URL in
+  `tools/share-urls.json`. Shares are immutable — re-publish after any
+  change. Because level N links to level N+1, publish in REVERSE order,
+  rebuilding before each publish:
+  `for N in 5 4 3 2 1; do node tools/build-tutorial.js $N && node tools/share.js $N; done`
+  Current live URLs (Dec 19 2026): see `tools/share-urls.json` and README.md.
 - The shared-project tutorial route merges only the share's `pxt.json`
   dependencies into the learner's project and ignores all code files, so the
   README's embedded `customts` art is the sole art source. No collisions.

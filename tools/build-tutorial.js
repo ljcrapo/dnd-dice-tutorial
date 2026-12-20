@@ -1,18 +1,43 @@
-// Builds README.md (the published tutorial) from tutorial-src.md by
-// splicing the generated dice art into the ```customts block.
-// Run: node tools/build-tutorial.js
+// Builds the publishable per-level tutorials in tutorials/built/ from
+// tutorials/src/levelN.md by splicing in:
+//   //TEMPLATE_GOES_HERE  -> tutorials/templates/levelN.ts (starter code)
+//   //ART_GOES_HERE       -> art.ts (the diceArt namespace)
+//   %NEXT_LEVEL_URL%      -> next level's tutorial URL from tools/share-urls.json
+// Run: node tools/build-tutorial.js [level]   (default: all levels)
 "use strict";
 const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const src = fs.readFileSync(path.join(root, "tutorial-src.md"), "utf8");
-const art = fs.readFileSync(path.join(root, "art.ts"), "utf8").trimEnd();
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 
-if (!src.includes("//ART_GOES_HERE")) {
-  throw new Error("tutorial-src.md is missing the //ART_GOES_HERE marker");
+const art = read("art.ts").trimEnd();
+const urlsFile = path.join(__dirname, "share-urls.json");
+const urls = fs.existsSync(urlsFile) ? JSON.parse(fs.readFileSync(urlsFile, "utf8")) : {};
+
+const levels = process.argv[2] ? [Number(process.argv[2])] : [1, 2, 3, 4, 5];
+
+for (const n of levels) {
+  let md = read(`tutorials/src/level${n}.md`);
+
+  if (md.includes("//TEMPLATE_GOES_HERE")) {
+    const template = read(`tutorials/templates/level${n}.ts`).trimEnd();
+    md = md.replace("//TEMPLATE_GOES_HERE", template);
+  }
+  if (md.includes("//ART_GOES_HERE")) {
+    md = md.replace("//ART_GOES_HERE", art);
+  }
+  if (md.includes("%NEXT_LEVEL_URL%")) {
+    const next = urls[`level${n + 1}`];
+    if (next) {
+      md = md.replace("%NEXT_LEVEL_URL%", next);
+    } else {
+      console.warn(`level${n}: no URL for level${n + 1} yet — placeholder left in`);
+    }
+  }
+
+  const dest = path.join(root, "tutorials", "built", `level${n}.md`);
+  fs.writeFileSync(dest, md);
+  const over = md.length > 128 * 1024 ? " — WARNING: over the 128 KB limit!" : "";
+  console.log(`wrote tutorials/built/level${n}.md ${md.length} bytes${over}`);
 }
-const out = src.replace("//ART_GOES_HERE", art);
-fs.writeFileSync(path.join(root, "README.md"), out);
-console.log("wrote README.md", out.length, "bytes",
-  out.length > 128 * 1024 ? "— WARNING: over the 128 KB tutorial limit!" : "(under the 128 KB limit)");
