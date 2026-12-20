@@ -25,7 +25,7 @@ const NODES = ["Roll a d6", "Pick your die", "Dice sprites", "Roll animations", 
   const clickables = nodeEls.length ? nodeEls : await page.$$("svg g[tabindex], svg image");
   console.log(`found ${clickables.length} candidate node elements`);
   const seen = new Set();
-  for (const el of clickables.slice(0, 12)) {
+  for (const el of clickables.slice(0, 24)) {
     await el.click({ force: true }).catch(() => {});
     await page.waitForTimeout(800);
     const panel = await page.evaluate(() => document.body.innerText);
