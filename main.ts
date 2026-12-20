@@ -1,13 +1,14 @@
 // D&D Dice Roller
-// Stage 4: tumble animations when the die rolls
+// Stage 5: the d% percentile roll — two d10s rolled together
 
-const diceSides = [4, 6, 8, 10, 12, 20]
-const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+// 100 means the percentile roll: two d10s (a tens die and a ones die)
+const diceSides = [4, 6, 8, 10, 12, 20, 100]
+const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
+const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
+const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
 // where text looks centered on each face (triangles are roomier lower down)
-const labelY = [17, 13, 13, 12, 13, 13]
-const numberY = [15, 12, 12, 12, 12, 12]
+const labelY = [17, 13, 13, 12, 13, 13, 12]
+const numberY = [15, 12, 12, 12, 12, 12, 12]
 
 let selected = 0
 let mode = "select"
@@ -22,12 +23,17 @@ for (let i = 0; i < diceFaces.length; i++) {
     diceSprites.push(sprites.create(face))
 }
 
+// extra die that only appears during a percentile roll (the ones die)
+let onesDie = sprites.create(diceArt.d10)
+onesDie.setFlag(SpriteFlag.Invisible, true)
+
 function showSelect() {
     let bg = scene.backgroundImage()
     bg.fill(15)
     bg.printCenter("Pick your die", 10, 1, image.font8)
     bg.drawRect(60, 35, 40, 40, 1)
     bg.printCenter("< > choose    A roll", 105, 1, image.font5)
+    onesDie.setFlag(SpriteFlag.Invisible, true)
     for (let i = 0; i < diceSprites.length; i++) {
         diceSprites[i].setFlag(SpriteFlag.Invisible, false)
         diceSprites[i].setImage(labeledFaces[i])
@@ -40,6 +46,7 @@ function showRollScreen() {
     bg.fill(15)
     bg.printCenter(diceNames[selected], 10, 1, image.font8)
     bg.printCenter("A roll again    B back", 105, 1, image.font5)
+    onesDie.setFlag(SpriteFlag.Invisible, true)
     for (let i = 0; i < diceSprites.length; i++) {
         diceSprites[i].setFlag(SpriteFlag.Invisible, i != selected)
     }
@@ -61,6 +68,46 @@ function rollDie() {
     face.printCenter("" + roll, numberY[selected], 15, image.font8)
     die.setImage(face)
     rolling = false
+}
+
+// a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
+function rollPercent() {
+    rolling = true
+    showRollScreen()
+    let tens = diceSprites[selected]
+    tens.x = 58
+    onesDie.setFlag(SpriteFlag.Invisible, false)
+    onesDie.x = 102
+    onesDie.y = 55
+    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
+    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    pause(700)
+    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+    let tensRoll = randint(0, 9)
+    let onesRoll = randint(0, 9)
+    let total = tensRoll * 10 + onesRoll
+    if (total == 0) {
+        // rolling 00 and 0 counts as 100, just like real dice
+        total = 100
+    }
+    let tensFace = diceArt.d10tens.clone()
+    tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
+    tens.setImage(tensFace)
+    let onesFace = diceArt.d10.clone()
+    onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
+    onesDie.setImage(onesFace)
+    let bg = scene.backgroundImage()
+    bg.printCenter("= " + total, 85, 1, image.font8)
+    rolling = false
+}
+
+function roll() {
+    if (diceSides[selected] == 100) {
+        rollPercent()
+    } else {
+        rollDie()
+    }
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -95,7 +142,7 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (!rolling) {
         mode = "roll"
-        rollDie()
+        roll()
     }
 })
 
