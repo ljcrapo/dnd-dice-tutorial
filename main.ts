@@ -1,9 +1,10 @@
 // D&D Dice Roller
-// Stage 3: dice sprites — a sideways-scrolling selection carousel
+// Stage 4: tumble animations when the die rolls
 
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
 const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -34,7 +35,7 @@ function showSelect() {
     }
 }
 
-function showRoll(roll: number) {
+function showRollScreen() {
     let bg = scene.backgroundImage()
     bg.fill(15)
     bg.printCenter(diceNames[selected], 10, 1, image.font8)
@@ -45,14 +46,21 @@ function showRoll(roll: number) {
     let die = diceSprites[selected]
     die.x = 80
     die.y = 55
+}
+
+let rolling = false
+function rollDie() {
+    rolling = true
+    showRollScreen()
+    let die = diceSprites[selected]
+    animation.runImageAnimation(die, diceSpins[selected], 60, true)
+    pause(700)
+    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+    let roll = randint(1, diceSides[selected])
     let face = diceFaces[selected].clone()
     face.printCenter("" + roll, numberY[selected], 15, image.font8)
     die.setImage(face)
-}
-
-function rollDie() {
-    let roll = randint(1, diceSides[selected])
-    showRoll(roll)
+    rolling = false
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -85,12 +93,14 @@ controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
 })
 
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
-    mode = "roll"
-    rollDie()
+    if (!rolling) {
+        mode = "roll"
+        rollDie()
+    }
 })
 
 controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
-    if (mode == "roll") {
+    if (mode == "roll" && !rolling) {
         mode = "select"
         showSelect()
     }
