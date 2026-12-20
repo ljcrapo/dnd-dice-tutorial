@@ -14,7 +14,7 @@ const NODES = ["Roll a d6", "Pick your die", "Dice sprites", "Roll animations", 
   await page.waitForTimeout(20000);
   let failures = 0;
   const body = await page.evaluate(() => document.body.innerText);
-  for (const want of ["D&D Dice Roller", "0/5 COMPLETE", "0/1 REWARD"]) {
+  for (const want of ["D&D Dice Roller", "0/7 COMPLETE", "0/1 REWARD"]) {
     const ok = body.includes(want);
     console.log(`${ok ? "PASS" : "FAIL"}  map shows "${want}"`);
     if (!ok) failures++;

@@ -77,6 +77,16 @@ git history (one commit per stage, each a tutorial activity's end state).
 - `tools/build-tutorial.js [N]` splices templates + art + next-level URLs
   (from `tools/share-urls.json`) into `tutorials/built/levelN.md`.
 - `README.md` is a plain human readme with the level links.
+- Side quests (optional syntax deep-dives on the map): `tutorials/src/
+  sidequest-strings.md` (off level 1) and `sidequest-functions.md` (off
+  level 2). Same build pipeline; template-only splice, no next-link.
+- Dice art for tutorials comes from the extension repo
+  https://github.com/ljcrapo/dnd-dice-art via a ```package block pinned
+  to #v0.0.1 (embedding it via customts blew the 128 KB tutorial limit
+  once hints grew). If art changes: regenerate game/art.ts, copy to the
+  art repo, commit, tag a NEW version (vX.Y.Z), push tag, update the
+  pins in tutorials/src/level{3,4,5}.md. game/ still uses its local
+  art.ts copy for offline builds.
 ## Publishing (verified against pxt source, Dec 2026)
 
 - The repo is public at https://github.com/ljcrapo/dnd-dice-tutorial
