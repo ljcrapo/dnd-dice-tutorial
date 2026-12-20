@@ -4,8 +4,8 @@ The finished game is developed in `main.ts` stage by stage; each stage is the
 "usable end result" of one tutorial activity and gets its own commit. The
 tutorial markdown is written last, from the known-good staged code.
 
-- [ ] Stage 0: project scaffolding, initial commit
-- [ ] Stage 1: roll a single d6 on button A — numbers only
+- [x] Stage 0: project scaffolding, initial commit
+- [x] Stage 1: roll a single d6 on button A — numbers only
 - [ ] Stage 2: selection mode + roll mode — pick d4–d20, numbers only
 - [ ] Stage 3: dice art (`art.ts`) + sprite carousel selection
 - [ ] Stage 4: roll animations from sprite sheets
