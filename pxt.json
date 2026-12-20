@@ -10,7 +10,9 @@
         "level2.md",
         "level3.md",
         "level4.md",
-        "level5.md"
+        "level5.md",
+        "sidequest-strings.md",
+        "sidequest-functions.md"
     ],
     "supportedTargets": [
         "arcade"

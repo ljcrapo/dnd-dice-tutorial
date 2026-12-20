@@ -20,3 +20,10 @@ certificate at the end.
 The finished game is in `main.ts` (flash it with `./flash.sh`). Tutorial
 sources live in `tutorials/src/`; see `CLAUDE.md` for the full build and
 publish workflow.
+
+**Side quests** (optional syntax deep-dives, on the map after Levels 1 & 2):
+
+| Quest | Topics | Link |
+|---|---|---|
+| Secrets of Strings | quotes, escapes, template literals | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-strings) |
+| Functions, Five Ways | return values, expressions, arrow functions | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-functions) |

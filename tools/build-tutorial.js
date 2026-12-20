@@ -26,6 +26,22 @@ if (!process.argv[2]) {
   console.log(`wrote skillmap.md ${map.length} bytes`);
 }
 
+// side quests: template splice only (no art, no next-level link)
+const SIDE = [
+  { id: "sidequest-strings", template: "tutorials/templates/level2.ts" },
+  { id: "sidequest-functions", template: "tutorials/templates/level3.ts" },
+];
+if (!process.argv[2]) {
+  for (const sq of SIDE) {
+    const src = path.join(root, "tutorials", "src", `${sq.id}.md`);
+    if (!fs.existsSync(src)) continue;
+    let md = fs.readFileSync(src, "utf8");
+    md = md.replace("//TEMPLATE_GOES_HERE", read(sq.template).trimEnd());
+    fs.writeFileSync(path.join(root, `${sq.id}.md`), md);
+    console.log(`wrote ${sq.id}.md ${md.length} bytes`);
+  }
+}
+
 for (const n of levels) {
   let md = read(`tutorials/src/level${n}.md`);
 

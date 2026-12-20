@@ -36,6 +36,9 @@ const LEVELS = {
   3: { dice: [grab("d10"), grab("d12"), grab("d6")], label: "LEVEL 3" },
   4: { dice: [grabSpin("d20", 1), grabSpin("d20", 3)], label: "LEVEL 4" },
   5: { dice: [grab("d10tens"), grab("d10")], label: "LEVEL 5" },
+  // technical side quests: big syntax glyphs instead of dice
+  "sidequest-strings": { glyph: '" \' `', label: "SIDE QUEST" },
+  "sidequest-functions": { glyph: "( ) =>", label: "SIDE QUEST" },
 };
 
 (async () => {
@@ -48,8 +51,14 @@ const LEVELS = {
       const ctx = document.getElementById("c").getContext("2d");
       ctx.fillStyle = "#1b1b2f";
       ctx.fillRect(0, 0, 480, 320);
-      const scale = 7, count = spec.dice.length;
-      spec.dice.forEach((rows, d) => {
+      if (spec.glyph) {
+        ctx.fillStyle = "#87f2ff";
+        ctx.font = "bold 96px monospace";
+        ctx.textAlign = "center";
+        ctx.fillText(spec.glyph, 240, 165);
+      }
+      const scale = 7, count = (spec.dice || []).length;
+      (spec.dice || []).forEach((rows, d) => {
         const w = rows[0].length * scale;
         const x0 = 240 - (count * w + (count - 1) * 16) / 2 + d * (w + 16);
         const y0 = 130 - (rows.length * scale) / 2;
@@ -67,7 +76,7 @@ const LEVELS = {
       ctx.textAlign = "center";
       ctx.fillText(spec.label, 240, 290);
     }, { spec, PAL });
-    const dest = path.join(root, "map-art", `level${n}.png`);
+    const dest = path.join(root, "map-art", /^\d+$/.test(n) ? `level${n}.png` : `${n}.png`);
     await page.locator("#c").screenshot({ path: dest });
     console.log("wrote", dest);
   }

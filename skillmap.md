@@ -21,7 +21,16 @@
 * description: Write your first TypeScript: a button event, a variable, and a random number.
 * url: https://github.com/ljcrapo/dnd-dice-tutorial/level1
 * imageUrl: https://raw.githubusercontent.com/ljcrapo/dnd-dice-tutorial/main/map-art/level1.png
-* next: level2
+* next: level2, sidequest-strings
+
+### sidequest-strings
+
+* name: Side Quest: Secrets of Strings
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! Single vs double quotes, escape characters, and template literals — three ways to write the same string, and when to pick each.
+* url: https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-strings
+* imageUrl: https://raw.githubusercontent.com/ljcrapo/dnd-dice-tutorial/main/map-art/sidequest-strings.png
 
 ### level2
 
@@ -31,7 +40,16 @@
 * description: Arrays, if statements, and your own functions: a menu for all six dice, d4 to d20.
 * url: https://github.com/ljcrapo/dnd-dice-tutorial/level2
 * imageUrl: https://raw.githubusercontent.com/ljcrapo/dnd-dice-tutorial/main/map-art/level2.png
-* next: level3
+* next: level3, sidequest-functions
+
+### sidequest-functions
+
+* name: Side Quest: Functions, Five Ways
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! Return values, function expressions, arrow functions — five ways to write a function, including the nameless ones hiding in your button events.
+* url: https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-functions
+* imageUrl: https://raw.githubusercontent.com/ljcrapo/dnd-dice-tutorial/main/map-art/sidequest-functions.png
 
 ### level3
 

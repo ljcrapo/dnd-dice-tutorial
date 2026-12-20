@@ -4,7 +4,8 @@
 const { chromium } = require("playwright");
 
 const MAP_URL = "https://arcade.makecode.com/--skillmap#github:ljcrapo/dnd-dice-tutorial/skillmap";
-const NODES = ["Roll a d6", "Pick your die", "Dice sprites", "Roll animations", "The percentile die", "Dice Master!"];
+const NODES = ["Roll a d6", "Pick your die", "Dice sprites", "Roll animations", "The percentile die", "Dice Master!",
+  "Secrets of Strings", "Functions, Five Ways"];
 
 (async () => {
   const browser = await chromium.launch();
