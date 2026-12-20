@@ -1,6 +1,7 @@
 # D&D Dice Roller — Level 2: Pick your die
 
 ### @hideToolbox true
+### @explicitHints true
 
 ```template
 //TEMPLATE_GOES_HERE

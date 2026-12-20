@@ -59,6 +59,12 @@ git history (one commit per stage, each a tutorial activity's end state).
   snippets; placeholders `//TEMPLATE_GOES_HERE`, `//ART_GOES_HERE` in
   levels 3-5, `%NEXT_LEVEL_URL%` in levels 1-4). **Edit these, never the
   files in `tutorials/built/`.**
+- All levels set `### @explicitHints true`: without it, everything after a
+  step's first code fence is hidden behind the lightbulb hint; with it, code
+  fences render inline in the step pane (syntax-highlighted) and steps
+  without a `#### ~ tutorialhint` section get no lightbulb. Verified in pxt
+  source: the `tutorialExplicitHints` theme flag only coerces the value,
+  never gates it, so it works on Arcade despite the docs.
 - `tutorials/templates/level{2..5}.ts` — starter code per level = the
   previous stage's finished `main.ts` (originally extracted from the stage
   commits). If the game code changes, update these to match.

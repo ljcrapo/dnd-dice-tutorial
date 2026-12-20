@@ -1,6 +1,7 @@
 # D&D Dice Roller — Level 5: The percentile die
 
 ### @hideToolbox true
+### @explicitHints true
 
 ```customts
 //ART_GOES_HERE
