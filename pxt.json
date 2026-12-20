@@ -5,6 +5,7 @@
         "device": "*"
     },
     "files": [
+        "art.ts",
         "main.ts"
     ],
     "supportedTargets": [

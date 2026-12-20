@@ -7,7 +7,7 @@ tutorial markdown is written last, from the known-good staged code.
 - [x] Stage 0: project scaffolding, initial commit
 - [x] Stage 1: roll a single d6 on button A — numbers only
 - [x] Stage 2: selection mode + roll mode — pick d4–d20, numbers only
-- [ ] Stage 3: dice art (`art.ts`) + sprite carousel selection
+- [x] Stage 3: dice art (`art.ts`) + sprite carousel selection
 - [ ] Stage 4: roll animations from sprite sheets
 - [ ] Stage 5: d% percentile roll (two d10s, 00+0 = 100)
 - [ ] Tutorial: README.md with `@activities true`, typescript snippets
