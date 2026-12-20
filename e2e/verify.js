@@ -11,11 +11,11 @@ const urls = require("../tools/share-urls.json");
 // template markers must be near the top of the file: Monaco only renders
 // the visible lines, so deep-in-file text is absent from the DOM
 const EXPECT = {
-  1: { steps: 5, dialog: "Welcome, adventurer!", code: "game.splash(", template: "Your code goes here" },
-  2: { steps: 7, dialog: "The plan", code: "const diceSides = [4, 6, 8, 10, 12, 20]", template: "Your code from Level 1" },
-  3: { steps: 7, dialog: "Art time", code: "diceArt.d4", template: "Your code from Level 2" },
-  4: { steps: 5, dialog: "Lights, camera...", code: "diceArt.d4Spin", template: "Your code from Level 3" },
-  5: { steps: 6, dialog: "The legendary d%", code: "100", template: "Your code from Level 4" },
+  1: { steps: 14, dialog: "Welcome, adventurer!", code: "game.splash(", template: "Your code goes here" },
+  2: { steps: 18, dialog: "The quest", code: "const diceSides = [4, 6, 8, 10, 12, 20]", template: "Your code from Level 1" },
+  3: { steps: 17, dialog: "Art time", code: "diceArt.d4", template: "Your code from Level 2" },
+  4: { steps: 16, dialog: "Lights, camera", code: "diceSpins", template: "Your code from Level 3" },
+  5: { steps: 17, dialog: "The legendary d%", code: "100", template: "Your code from Level 4" },
 };
 
 let failures = 0;
@@ -83,7 +83,7 @@ async function verifyLevel(browser, n) {
       check(n, "next-level link", finale.href === urls[`level${n + 1}`],
         `href: ${finale.href} expected: ${urls[`level${n + 1}`]}`);
     } else {
-      check(n, "finale dialog", finale.modal.includes("You did it"), `modal: ${finale.modal.slice(0, 80)}`);
+      check(n, "finale dialog", finale.modal.includes("Your roller is complete"), `modal: ${finale.modal.slice(0, 80)}`);
     }
     await page.screenshot({ path: `level${n}-final.png` });
   } catch (e) {
