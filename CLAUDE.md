@@ -54,12 +54,28 @@ git history (one commit per stage, each a tutorial activity's end state).
   under the 128 KB limit). **Edit tutorial-src.md, never README.md.**
 - Test the tutorial by pasting README.md into https://makecode.com/tutorial-tool
   (target: Arcade). It is self-contained thanks to the customts art.
-- GitHub-publishing caveat (unverified): if the repo is opened via
-  `#tutorial:https://github.com/...`, repo `.ts` files may be auto-added as
-  a dependency, which would duplicate `namespace diceArt` with the
-  tutorial's customts copy. If that happens, remove `art.ts` from
-  `pxt.json` "files" in the published copy (or drop the customts block and
-  rely on the repo dependency instead).
+## Publishing (verified against pxt source, Dec 2026)
+
+- Live test share: run `node tools/share.js` — publishes the project as an
+  anonymous MakeCode share and prints the tutorial URL. Each run makes a NEW
+  immutable share (re-run after any change). Current share (Dec 19 2026):
+  https://arcade.makecode.com/#tutorial:https://makecode.com/_LWTfAj9ccYoP
+- The shared-project tutorial route merges only the share's `pxt.json`
+  dependencies into the learner's project and ignores all code files, so the
+  README's embedded `customts` art is the sole art source. No collisions.
+- Do NOT publish this repo via `#tutorial:https://github.com/...` as-is:
+  pxt source (`webapp/src/app.tsx` `resolveMarkdown`) adds the WHOLE repo as
+  a dependency if `pxt.json` "files" lists any `.ts` file — `main.ts` would
+  compile and RUN inside the learner's project, and the repo's `art.ts`
+  would duplicate the customts `diceArt` (customts lands in the learner
+  project as `tutorial.custom.ts`). To publish via GitHub later: move the
+  dev game (`main.ts`, `art.ts`, `mkc.json`) into a subfolder with its own
+  pxt.json and leave root `pxt.json` files = ["README.md"] only.
+- A tagless repo works for `#tutorial:` (falls back to default-branch HEAD),
+  but once any semver tag exists, the latest tag always wins over HEAD —
+  after a first release, every update needs a new release. The webapp also
+  caches tutorial fetches for 1 hour; shares are immutable so each
+  `share.js` run sidesteps caching entirely.
 
 ## Project setup
 
