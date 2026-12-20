@@ -39,6 +39,13 @@ const LEVELS = {
   // technical side quests: big syntax glyphs instead of dice
   "sidequest-strings": { glyph: '" \' `', label: "SIDE QUEST" },
   "sidequest-functions": { glyph: "( ) =>", label: "SIDE QUEST" },
+  "sidequest-types": { glyph: "let x:", label: "SIDE QUEST" },
+  "sidequest-booleans": { glyph: "&& ||", label: "SIDE QUEST" },
+  "sidequest-dot": { glyph: "a.b.c", label: "SIDE QUEST" },
+  "sidequest-loops": { glyph: "i++", label: "SIDE QUEST" },
+  "sidequest-scope": { glyph: "{ }", label: "SIDE QUEST" },
+  "sidequest-modulo": { glyph: "%", label: "SIDE QUEST" },
+  "sidequest-dry": { glyph: "f(x)", label: "SIDE QUEST" },
 };
 
 (async () => {

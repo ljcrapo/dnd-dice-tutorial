@@ -27,3 +27,10 @@ publish workflow.
 |---|---|---|
 | Secrets of Strings | quotes, escapes, template literals | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-strings) |
 | Functions, Five Ways | return values, expressions, arrow functions | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-functions) |
+| let, const & Types | inference, annotations, mutation vs reassignment | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-types) |
+| Truth and Lies | booleans, ==, !=, !, &&, \|\| | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-booleans) |
+| Three Meanings of the Dot | namespaces, methods, properties | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-dot) |
+| Loops, Three Ways | for, for...of, while | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-loops) |
+| Where Variables Live | scope, globals, shadowing | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-scope) |
+| The Modulo Trick | %, digit math, wrap-around one-liners | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-modulo) |
+| Don't Repeat Yourself | refactoring, extract-function, DRY | [Start](https://arcade.makecode.com/#tutorial:https://github.com/ljcrapo/dnd-dice-tutorial/sidequest-dry) |

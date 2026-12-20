@@ -758,6 +758,29 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
 showSelect()
 ```
 
+## Know your battlefield
+
+No code this step — before we start placing sprites, you need the map.
+
+The screen is a grid of tiny dots (pixels): **160 across and 120
+down**. Every spot has an address made of two numbers:
+
+- **x** — how far from the LEFT edge. Bigger x = further right.
+- **y** — how far from the TOP edge. Bigger y = further **down**.
+
+Yes, down! In math class, up is bigger. On screens, y counts
+DOWNWARD from the top — almost every coder gets surprised by this
+once. The address (0, 0) is the top-left corner, and the exact
+center of the screen is **(80, 60)** — half of 160, half of 120.
+
+You've been using y all along: every `printCenter` had a "how far
+down" number. "Pick your die" sits at y 15 (near the top), and the
+button hints sit at y 100 (near the bottom).
+
+Quick quiz before moving on — where is (80, 105)? Think, then check:
+x 80 is the middle, y 105 is near the bottom... the bottom-center,
+right where your button hints live.
+
 ## A frame for the chosen one
 
 Time to remodel `showSelect`. The sprites wear their own names now, so

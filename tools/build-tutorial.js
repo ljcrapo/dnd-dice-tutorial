@@ -29,6 +29,13 @@ if (!process.argv[2]) {
 const SIDE = [
   { id: "sidequest-strings", template: "tutorials/templates/level2.ts" },
   { id: "sidequest-functions", template: "tutorials/templates/level3.ts" },
+  { id: "sidequest-types", template: "tutorials/templates/level3.ts" },
+  { id: "sidequest-booleans", template: "tutorials/templates/level3.ts" },
+  { id: "sidequest-dot", template: "tutorials/templates/level4.ts" },
+  { id: "sidequest-loops", template: "tutorials/templates/level4.ts" },
+  { id: "sidequest-scope", template: "tutorials/templates/level5.ts" },
+  { id: "sidequest-modulo", template: "game/main.ts" },
+  { id: "sidequest-dry", template: "game/main.ts" },
 ];
 if (!process.argv[2]) {
   for (const sq of SIDE) {

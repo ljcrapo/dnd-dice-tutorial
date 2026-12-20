@@ -5,7 +5,7 @@ const { chromium } = require("playwright");
 
 const MAP_URL = "https://arcade.makecode.com/--skillmap#github:ljcrapo/dnd-dice-tutorial/skillmap";
 const NODES = ["Roll a d6", "Pick your die", "Dice sprites", "Roll animations", "The percentile die", "Dice Master!",
-  "Secrets of Strings", "Functions, Five Ways"];
+  "Secrets of Strings", "Functions, Five Ways", "let, const & Types", "Truth and Lies", "Three Meanings of the Dot", "Loops, Three Ways", "Where Variables Live", "The Modulo Trick", "Don't Repeat Yourself"];
 
 (async () => {
   const browser = await chromium.launch();
@@ -14,7 +14,7 @@ const NODES = ["Roll a d6", "Pick your die", "Dice sprites", "Roll animations", 
   await page.waitForTimeout(20000);
   let failures = 0;
   const body = await page.evaluate(() => document.body.innerText);
-  for (const want of ["D&D Dice Roller", "0/7 COMPLETE", "0/1 REWARD"]) {
+  for (const want of ["D&D Dice Roller", "0/14 COMPLETE", "0/1 REWARD"]) {
     const ok = body.includes(want);
     console.log(`${ok ? "PASS" : "FAIL"}  map shows "${want}"`);
     if (!ok) failures++;

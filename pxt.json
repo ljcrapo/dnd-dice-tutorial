@@ -12,7 +12,14 @@
         "level4.md",
         "level5.md",
         "sidequest-strings.md",
-        "sidequest-functions.md"
+        "sidequest-functions.md",
+        "sidequest-types.md",
+        "sidequest-booleans.md",
+        "sidequest-dot.md",
+        "sidequest-loops.md",
+        "sidequest-scope.md",
+        "sidequest-modulo.md",
+        "sidequest-dry.md"
     ],
     "supportedTargets": [
         "arcade"

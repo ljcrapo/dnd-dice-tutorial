@@ -50,6 +50,26 @@
 * description: Optional deep-dive! Return values, function expressions, arrow functions — five ways to write a function, including the nameless ones hiding in your button events.
 * url: https://github.com/%REPO%/sidequest-functions
 * imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-functions.png
+* next: sidequest-types
+
+### sidequest-types
+
+* name: Side Quest: let, const & Types
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! Type inference, type annotations, and the const mind-bender: why a locked box can still change inside (mutation vs reassignment).
+* url: https://github.com/%REPO%/sidequest-types
+* imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-types.png
+* next: sidequest-booleans
+
+### sidequest-booleans
+
+* name: Side Quest: Truth and Lies
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! Booleans are values, comparisons manufacture them, and &&, || and ! run every dungeon door in every game.
+* url: https://github.com/%REPO%/sidequest-booleans
+* imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-booleans.png
 
 ### level3
 
@@ -59,7 +79,26 @@
 * description: Sprites, loops, and a sliding carousel of pixel-art dice.
 * url: https://github.com/%REPO%/level3
 * imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/level3.png
-* next: level4
+* next: level4, sidequest-dot
+
+### sidequest-dot
+
+* name: Side Quest: The Three Meanings of the Dot
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! The dot does three different jobs — reaching into a chest, doing something TO a thing, and reading a thing's stats. Your own code has all three.
+* url: https://github.com/%REPO%/sidequest-dot
+* imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-dot.png
+* next: sidequest-loops
+
+### sidequest-loops
+
+* name: Side Quest: Loops, Three Ways
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! The anatomy of for, its siblings for...of and while, and why your carousel needs the counting kind.
+* url: https://github.com/%REPO%/sidequest-loops
+* imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-loops.png
 
 ### level4
 
@@ -69,7 +108,16 @@
 * description: Sprite-sheet animations make every roll tumble like real dice.
 * url: https://github.com/%REPO%/level4
 * imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/level4.png
-* next: level5
+* next: level5, sidequest-scope
+
+### sidequest-scope
+
+* name: Side Quest: Where Variables Live
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! Your file has TWO variables named die and it is not chaos — scope, globals, locals, and the sneaky shadowing bug.
+* url: https://github.com/%REPO%/sidequest-scope
+* imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-scope.png
 
 ### level5
 
@@ -79,7 +127,26 @@
 * description: The grand finale: the d% roll, two d10s tumbling together. 00 + 0 = 100!
 * url: https://github.com/%REPO%/level5
 * imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/level5.png
-* next: finish
+* next: finish, sidequest-modulo
+
+### sidequest-modulo
+
+* name: Side Quest: The Modulo Trick
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! The % operator: clock math, digit surgery, and replacing eight lines of wrap-around code with two.
+* url: https://github.com/%REPO%/sidequest-modulo
+* imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-modulo.png
+* next: sidequest-dry
+
+### sidequest-dry
+
+* name: Side Quest: Don't Repeat Yourself
+* type: tutorial
+* editor: js
+* description: Optional deep-dive! Refactoring: find the twin code, extract one function, and change the whole game with a single edit.
+* url: https://github.com/%REPO%/sidequest-dry
+* imageUrl: https://raw.githubusercontent.com/%REPO%/main/map-art/sidequest-dry.png
 
 ### finish
 
