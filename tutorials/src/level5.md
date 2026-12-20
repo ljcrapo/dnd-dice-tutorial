@@ -2,8 +2,8 @@
 
 ### @explicitHints true
 
-```customts
-//ART_GOES_HERE
+```package
+dnd-dice-art=github:ljcrapo/dnd-dice-art#v0.0.1
 ```
 
 ```template

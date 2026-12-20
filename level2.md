@@ -973,4 +973,4 @@ A whole dice set, two screens, and you know what every piece does:
 It works — but it's all text. Next level your dice become real
 **sprites** with pictures, and the roll gets a face.
 
-**[▶ Start Level 3](https://arcade.makecode.com/#tutorial:https://makecode.com/_PHrCEkTaHfs9)**
+**[▶ Start Level 3](https://arcade.makecode.com/#tutorial:https://makecode.com/_CPt92yPd6Vpp)**

@@ -1,7 +1,7 @@
 // Builds the publishable per-level tutorials in tutorials/built/ from
 // tutorials/src/levelN.md by splicing in:
 //   //TEMPLATE_GOES_HERE  -> tutorials/templates/levelN.ts (starter code)
-//   //ART_GOES_HERE       -> art.ts (the diceArt namespace)
+
 //   %NEXT_LEVEL_URL%      -> next level's tutorial URL from tools/share-urls.json
 // Run: node tools/build-tutorial.js [level]   (default: all levels)
 "use strict";
@@ -11,7 +11,6 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 
-const art = read("game/art.ts").trimEnd();
 const urlsFile = path.join(__dirname, "share-urls.json");
 const urls = fs.existsSync(urlsFile) ? JSON.parse(fs.readFileSync(urlsFile, "utf8")) : {};
 
@@ -48,9 +47,6 @@ for (const n of levels) {
   if (md.includes("//TEMPLATE_GOES_HERE")) {
     const template = read(`tutorials/templates/level${n}.ts`).trimEnd();
     md = md.replace("//TEMPLATE_GOES_HERE", template);
-  }
-  if (md.includes("//ART_GOES_HERE")) {
-    md = md.replace("//ART_GOES_HERE", art);
   }
   if (md.includes("%NEXT_LEVEL_URL%")) {
     const next = urls[`level${n + 1}`];
