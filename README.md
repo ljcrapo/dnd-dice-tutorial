@@ -4,6 +4,11 @@ A five-level tutorial that builds a D&D dice rolling simulator, written for
 kids who know block coding and want to learn TypeScript. Each level ends
 with a playable program and links to the next.
 
+**🗺️ Play it as a skillmap (recommended):**
+https://arcade.makecode.com/--skillmap#github:ljcrapo/dnd-dice-tutorial/skillmap
+— a game map with clickable levels, code carryover, and a completion
+certificate at the end.
+
 | Level | You build | Tutorial link |
 |---|---|---|
 | 1 | Roll a d6 on button A | [Start Level 1](https://arcade.makecode.com/#tutorial:https://makecode.com/_8pTUxoTe8d4M) |

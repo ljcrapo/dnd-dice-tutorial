@@ -73,6 +73,22 @@ git history (one commit per stage, each a tutorial activity's end state).
 - `README.md` is a plain human readme with the level links.
 ## Publishing (verified against pxt source, Dec 2026)
 
+- The repo is public at https://github.com/ljcrapo/dnd-dice-tutorial
+  (gh CLI authed as ljcrapo). Primary entry point is the skillmap:
+  https://arcade.makecode.com/--skillmap#github:ljcrapo/dnd-dice-tutorial/skillmap
+  Skillmap source: `tutorials/src/skillmap.md` (%REPO% filled by
+  build-tutorial.js); node preview art from `tools/gen-map-art.js`;
+  certificate from `tools/gen-certificate.js`. skillmap.md and the level
+  md files MUST stay in root pxt.json "files" for the GitHub fetch.
+- GitHub serving: no release tags exist, so the default-branch HEAD is
+  served — plain `git push` updates content (webapp caches ~1h; test in
+  incognito). NEVER create a semver tag casually: once one exists, the
+  latest tag always wins over HEAD and every update needs a new tag.
+- Skillmap code carryover is on by default and works because every level
+  has a ```template block; carried code wins over the template.
+- E2E checks: `cd e2e && node verify.js` (five share tutorials),
+  `node skillmap.js` (map renders, all six nodes selectable).
+
 - Publish: `node tools/share.js <level>` pushes `tutorials/built/levelN.md`
   as an anonymous MakeCode share and records the tutorial URL in
   `tools/share-urls.json`. Shares are immutable — re-publish after any
