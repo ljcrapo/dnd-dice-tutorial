@@ -32,10 +32,34 @@ D&D dice rolling simulation.
   5. Add the d% percentile roll (two d10s) last — including its sprite and
      animation work, since it lands after those activities.
 
-Not yet decided (ask the user): the controls (proposed: left/right select,
-A confirms/rolls, B back), extra polish (sound, roll history), and
-activities-in-one-file (`### @activities true`) vs skillmap for the
-activity structure.
+- Controls: left/right scroll the carousel, A rolls (and enters roll mode),
+  B returns to selection. Structure: a single tutorial file using
+  `### @activities true` (not a skillmap). No sound/roll-history polish yet —
+  possible future additions.
+
+## Current state (Dec 2026)
+
+Game and tutorial are both built; see PLAN.md for the stage checklist and
+git history (one commit per stage, each a tutorial activity's end state).
+
+- `main.ts` — the finished game (all 5 stages).
+- `tools/gen-art.js` → `art.ts` — generated 32x32 die faces + 6 rotated
+  tumble frames each (d4 tri/orange, d6 square/red, d8 diamond/yellow,
+  d10 kite/green, d12 pentagon/light-blue, d20 hexagon/purple, d10tens
+  kite/pink). Names and roll numbers are printed on face clones at runtime,
+  so the art has no baked-in text.
+- `tutorial-src.md` — the editable tutorial (5 activities, ```typescript
+  snippets, `//ART_GOES_HERE` marker). `tools/build-tutorial.js` splices
+  `art.ts` into its ```customts block to produce `README.md` (~87 KB,
+  under the 128 KB limit). **Edit tutorial-src.md, never README.md.**
+- Test the tutorial by pasting README.md into https://makecode.com/tutorial-tool
+  (target: Arcade). It is self-contained thanks to the customts art.
+- GitHub-publishing caveat (unverified): if the repo is opened via
+  `#tutorial:https://github.com/...`, repo `.ts` files may be auto-added as
+  a dependency, which would duplicate `namespace diceArt` with the
+  tutorial's customts copy. If that happens, remove `art.ts` from
+  `pxt.json` "files" in the published copy (or drop the customts block and
+  rely on the repo dependency instead).
 
 ## Project setup
 
