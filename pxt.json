@@ -5,6 +5,7 @@
         "device": "*"
     },
     "files": [
+        "skillmap.md",
         "level1.md",
         "level2.md",
         "level3.md",

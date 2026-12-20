@@ -15,7 +15,16 @@ const art = read("game/art.ts").trimEnd();
 const urlsFile = path.join(__dirname, "share-urls.json");
 const urls = fs.existsSync(urlsFile) ? JSON.parse(fs.readFileSync(urlsFile, "utf8")) : {};
 
+const REPO = "ljcrapo/dnd-dice-tutorial"; // GitHub slug for skillmap URLs
+
 const levels = process.argv[2] ? [Number(process.argv[2])] : [1, 2, 3, 4, 5];
+
+// skillmap.md: just the %REPO% substitution
+if (!process.argv[2]) {
+  const map = read("tutorials/src/skillmap.md").split("%REPO%").join(REPO);
+  fs.writeFileSync(path.join(root, "skillmap.md"), map);
+  console.log(`wrote skillmap.md ${map.length} bytes`);
+}
 
 for (const n of levels) {
   let md = read(`tutorials/src/level${n}.md`);
