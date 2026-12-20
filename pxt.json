@@ -5,8 +5,11 @@
         "device": "*"
     },
     "files": [
-        "art.ts",
-        "main.ts"
+        "level1.md",
+        "level2.md",
+        "level3.md",
+        "level4.md",
+        "level5.md"
     ],
     "supportedTargets": [
         "arcade"

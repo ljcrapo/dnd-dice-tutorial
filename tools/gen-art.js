@@ -109,6 +109,6 @@ for (const die of DICE) {
 }
 out += `}\n`;
 
-const dest = path.join(__dirname, "..", "art.ts");
+const dest = path.join(__dirname, "..", "game", "art.ts");
 fs.writeFileSync(dest, out);
 console.log("wrote", dest, out.length, "bytes");

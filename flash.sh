@@ -3,7 +3,7 @@
 #   ./flash.sh          build and flash
 #   ./flash.sh --build  build only
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/game"
 
 # The hardware variant comes from mkc.json ("n3" = micro:bit V2 Arcade shield).
 HW=$(sed -n 's/.*"hwVariant"[^"]*"\([^"]*\)".*/\1/p' mkc.json)

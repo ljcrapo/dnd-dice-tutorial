@@ -15,7 +15,7 @@ if (!(n >= 1 && n <= 5)) {
 }
 
 const root = path.join(__dirname, "..");
-const readme = fs.readFileSync(path.join(root, "tutorials", "built", `level${n}.md`), "utf8");
+const readme = fs.readFileSync(path.join(root, `level${n}.md`), "utf8");
 
 const pxtJson = JSON.stringify(
   {

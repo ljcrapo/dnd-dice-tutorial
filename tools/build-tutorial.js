@@ -11,7 +11,7 @@ const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 
-const art = read("art.ts").trimEnd();
+const art = read("game/art.ts").trimEnd();
 const urlsFile = path.join(__dirname, "share-urls.json");
 const urls = fs.existsSync(urlsFile) ? JSON.parse(fs.readFileSync(urlsFile, "utf8")) : {};
 
@@ -36,8 +36,8 @@ for (const n of levels) {
     }
   }
 
-  const dest = path.join(root, "tutorials", "built", `level${n}.md`);
+  const dest = path.join(root, `level${n}.md`);
   fs.writeFileSync(dest, md);
   const over = md.length > 128 * 1024 ? " — WARNING: over the 128 KB limit!" : "";
-  console.log(`wrote tutorials/built/level${n}.md ${md.length} bytes${over}`);
+  console.log(`wrote level${n}.md ${md.length} bytes${over}`);
 }

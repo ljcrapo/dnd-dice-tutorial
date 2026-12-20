@@ -1,0 +1,15 @@
+{
+    "name": "dnd-dice-game",
+    "description": "D&D dice roller - the finished game the tutorial builds",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "art.ts",
+        "main.ts"
+    ],
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj"
+}
