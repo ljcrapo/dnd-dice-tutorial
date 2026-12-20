@@ -1,6 +1,5 @@
 # D&D Dice Roller — Level 3: Dice sprites
 
-### @hideToolbox true
 ### @explicitHints true
 
 ```customts
@@ -1887,4 +1886,4 @@ use.
 But the roll just... appears. Dice are supposed to **tumble**. Next
 level: animation!
 
-**[▶ Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_Hd5boW4WLHWX)**
+**[▶ Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_iYJXC7FwuLdz)**

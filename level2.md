@@ -1,6 +1,5 @@
 # D&D Dice Roller — Level 2: Pick your die
 
-### @hideToolbox true
 ### @explicitHints true
 
 ```template
@@ -153,4 +152,4 @@ an **array**, **if statements**, and wrote your own **functions**.
 
 It works... but it's all text. Next level: real **dice sprites**!
 
-**[▶ Start Level 3](https://arcade.makecode.com/#tutorial:https://makecode.com/_ChW4TmgFAaY5)**
+**[▶ Start Level 3](https://arcade.makecode.com/#tutorial:https://makecode.com/_0tTJdPRUocqv)**

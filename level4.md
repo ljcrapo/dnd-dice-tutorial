@@ -1,6 +1,5 @@
 # D&D Dice Roller — Level 4: Roll animations
 
-### @hideToolbox true
 ### @explicitHints true
 
 ```customts
@@ -1883,4 +1882,4 @@ buttons from breaking your game.
 
 One die is still missing... the weirdest one in D&D. Final level!
 
-**[▶ Start Level 5](https://arcade.makecode.com/#tutorial:https://makecode.com/_ejP6LmVx9Tzy)**
+**[▶ Start Level 5](https://arcade.makecode.com/#tutorial:https://makecode.com/_6U7iiHJvd513)**

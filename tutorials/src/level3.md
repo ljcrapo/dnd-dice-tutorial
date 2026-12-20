@@ -1,6 +1,5 @@
 # D&D Dice Roller — Level 3: Dice sprites
 
-### @hideToolbox true
 ### @explicitHints true
 
 ```customts

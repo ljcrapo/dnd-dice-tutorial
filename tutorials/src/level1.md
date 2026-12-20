@@ -1,6 +1,5 @@
 # D&D Dice Roller — Level 1: Roll a d6
 
-### @hideToolbox true
 ### @explicitHints true
 
 ```template

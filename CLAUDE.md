@@ -65,6 +65,12 @@ git history (one commit per stage, each a tutorial activity's end state).
   without a `#### ~ tutorialhint` section get no lightbulb. Verified in pxt
   source: the `tutorialExplicitHints` theme flag only coerces the value,
   never gates it, so it works on Arcade despite the docs.
+- The toolbox is deliberately SHOWN (no `@hideToolbox`): in text tutorials
+  the Monaco editor gets a block-style toolbox filtered to the tutorial's
+  APIs, and dragging/clicking entries inserts TypeScript at the cursor — a
+  bridge for blocks kids (verified headless, Dec 2026). Step-pane text/code
+  is not selectable (pxt hardcodes a `no-select` class); that's upstream
+  behavior, not ours.
 - `tutorials/templates/level{2..5}.ts` — starter code per level = the
   previous stage's finished `main.ts` (originally extracted from the stage
   commits). If the game code changes, update these to match.

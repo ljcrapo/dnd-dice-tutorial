@@ -1,6 +1,5 @@
 # D&D Dice Roller — Level 4: Roll animations
 
-### @hideToolbox true
 ### @explicitHints true
 
 ```customts

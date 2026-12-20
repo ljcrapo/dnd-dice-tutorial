@@ -1,6 +1,5 @@
 # D&D Dice Roller — Level 1: Roll a d6
 
-### @hideToolbox true
 ### @explicitHints true
 
 ```template
@@ -74,4 +73,4 @@ lines!
 But a real D&D set has more than one die. In the next level you'll
 build a menu to pick **any** die.
 
-**[▶ Start Level 2](https://arcade.makecode.com/#tutorial:https://makecode.com/_UhbhFY4WT9qp)**
+**[▶ Start Level 2](https://arcade.makecode.com/#tutorial:https://makecode.com/_aE8JCy9uk2R9)**
