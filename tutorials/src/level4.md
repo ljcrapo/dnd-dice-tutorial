@@ -46,8 +46,10 @@ const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.
 ```
 
 Later, `diceSpins[selected]` will hand us the right flipbook — the
-same `[selected]` trick you've used all along. Lost? The lightbulb
-shows the whole program.
+same `[selected]` trick you've used all along. And see the paint icon
+in the margin by your new line? Click it to flip through the d4's
+four pages with your own eyes. Lost? The lightbulb shows the whole
+program.
 
 #### ~ tutorialhint
 

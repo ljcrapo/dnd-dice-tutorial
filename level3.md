@@ -178,6 +178,20 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
 showSelect()
 ```
 
+## Meet your art
+
+No code this step. Look at the `diceFaces` line you typed — a tiny
+**paint icon** has appeared in the left margin next to it. That's the
+editor saying: "this line has pictures — want to see?"
+
+Click it. The **image editor** opens with the d4 inside — real paint
+tools and everything. This is YOUR copy of the art: draw on it and
+press **Done**, and the game uses your version from now on. The
+**My Assets** tab at the top shows all six dice.
+
+Repaint something or leave it perfect — your call. Press **Done** to
+come back to the code.
+
 ## Where the words fit
 
 Soon we'll print each die's name — and later the roll — right on its
@@ -1750,4 +1764,4 @@ Look at that carousel glide! Today you learned:
 One thing still bugs me: the roll number appears *instantly*. Real
 dice **tumble**. Next level: animation!
 
-**[▶ Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_irE1DxV0kh5p)**
+**[▶ Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_7rMFucXumAhj)**

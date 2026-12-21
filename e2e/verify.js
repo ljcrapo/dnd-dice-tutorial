@@ -13,7 +13,7 @@ const urls = require("../tools/share-urls.json");
 const EXPECT = {
   1: { steps: 14, dialog: "Welcome, adventurer!", code: "game.splash(", template: "Your code goes here" },
   2: { steps: 18, dialog: "The quest", code: "const diceSides = [4, 6, 8, 10, 12, 20]", template: "Your code from Level 1" },
-  3: { steps: 18, dialog: "Art time", code: "assets.image", template: "Your code from Level 2" },
+  3: { steps: 19, dialog: "Art time", code: "assets.image", template: "Your code from Level 2" },
   4: { steps: 19, dialog: "Lights, camera", code: "diceSpins", template: "Your code from Level 3" },
   5: { steps: 17, dialog: "The legendary d%", code: "100", template: "Your code from Level 4" },
 };

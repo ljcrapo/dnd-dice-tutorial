@@ -94,8 +94,13 @@ git history (one commit per stage, each a tutorial activity's end state).
   Art change pipeline: gen-art.js -> gen-assets.js -> build-tutorial.js
   -> republish. The old dnd-dice-art extension repo stays up ONLY for
   previously published shares; new content must not reference it.
-  The Assets tab is NOT reachable during a tutorial (editor chrome is
-  locked) — prose must say "after the level" for asset editing.
+  The Assets TAB is NOT reachable during a tutorial (header toggle is
+  unconditionally replaced; @preferredEditor asset would pin the whole
+  tutorial in the asset editor with no way back). BUT Monaco field
+  editors stay active mid-tutorial: a paint glyph appears in the margin
+  next to lines with asset references; clicking it opens the full
+  sprite editor (with My Assets tab), and edits change the real asset.
+  Verified headless Dec 2026. Levels 3-4 teach this.
 ## Publishing (verified against pxt source, Dec 2026)
 
 - The repo is public at https://github.com/ljcrapo/dnd-dice-tutorial

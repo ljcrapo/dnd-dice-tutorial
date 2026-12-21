@@ -146,8 +146,10 @@ const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.
 ```
 
 Later, `diceSpins[selected]` will hand us the right flipbook — the
-same `[selected]` trick you've used all along. Lost? The lightbulb
-shows the whole program.
+same `[selected]` trick you've used all along. And see the paint icon
+in the margin by your new line? Click it to flip through the d4's
+four pages with your own eyes. Lost? The lightbulb shows the whole
+program.
 
 #### ~ tutorialhint
 
@@ -2003,4 +2005,4 @@ One die is still missing — the weirdest one in all of D&D. It doesn't
 even exist as one die: you roll TWO dice and read them together. The
 **d%** awaits. Final level!
 
-**[▶ Start Level 5](https://arcade.makecode.com/#tutorial:https://makecode.com/_CdTLL1RHwWHr)**
+**[▶ Start Level 5](https://arcade.makecode.com/#tutorial:https://makecode.com/_cyC0h71dAKCE)**
