@@ -142,6 +142,12 @@ git history (one commit per stage, each a tutorial activity's end state).
   `namespace userconfig { export const PIN_TX = DAL.P0_6; export const PIN_RX = DAL.P1_8 }`
   plus `serial.attachToConsole()`.
 - `Math.idiv` is not in the editor's type definitions; use `Math.floor(a / b)`.
+- Button events QUEUE while their handler is busy: `pause()` inside an
+  onEvent handler means mashed presses replay after it wakes, so a boolean
+  guard like `if (!rolling)` appears to do nothing (verified empirically in
+  the sim: 6 mashed presses = 6 rolls). Never block in a button handler —
+  wrap slow work in `control.runInParallel(function () { ... })` so the
+  handler returns instantly and the guard is checked at true press time.
 - A working example of this setup is in `/home/lando/code/test-arcade`.
 
 ## MakeCode tutorial authoring reference

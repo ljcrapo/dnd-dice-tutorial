@@ -63,13 +63,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -164,23 +166,34 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 ```
 
-Count the `let`s: `die`, `roll`, and `face` are all **born between
-rollDie's braces**. That makes them **local** variables — private to
-this function.
+Count the `let`s: three boxes — but look **where** each is born.
+`die` is born directly between rollDie's braces. `roll` and `face`
+are born one level **deeper**: inside the helper function's braces,
+the ones inside `control.runInParallel(...)`.
 
-When the roll finishes and the code reaches rollDie's closing `}`...
-poof. All three boxes vanish. Next time you press A, they're born
-again, brand new.
+Braces inside braces work like a **room inside a house** — same rule,
+smaller walls. `roll` and `face` are born in the room, so they vanish
+at the room's closing `}`. `die` is born out in the house, so it
+lasts longer. Either way, all three are **local** variables, and when
+the roll finishes... poof. All three boxes are gone. Next time you
+press A, they're born again, brand new.
+
+Bonus secret: code in the room can see boxes born out in the house.
+That's how the helper uses `die` — born before the room started — to
+stop the spin and stamp the number on the face. The room sees out;
+the outside can't see in.
 
 Notice `rolling` has **no** `let` here — rollDie didn't build that box,
 it's reaching into one born somewhere else. More on that soon.
@@ -217,9 +230,10 @@ game.splash("" + roll)
 ```
 
 **Red squiggle!** Hover over `roll` and the editor tells you: it
-cannot find the name `roll`. Of course it can't — `roll` lives inside
-rollDie's braces, and you're standing outside the house. From out
-here, that box does not exist.
+cannot find the name `roll`. Of course it can't — `roll` lives deep
+inside: in the room (the helper's braces) inside the house (rollDie's
+braces), and you're standing outside both. From out here, that box
+does not exist.
 
 The editor isn't being mean. It's enforcing the home rule so your
 variables can't leak everywhere.
@@ -285,13 +299,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -490,13 +506,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -629,13 +647,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -728,7 +748,8 @@ braces. Outside that house, there is no `bg`.
 `let roll = randint(1, diceSides[selected])` — which name is local and
 which is global?
 
-...decided? `roll` is **local** (born right here, inside rollDie).
+...decided? `roll` is **local** (born right here, in the helper's
+room inside rollDie — as deep as homes get in this file).
 `selected` is **global** (born at the top, seen through the window).
 
 **Bonus hunt.** `die` isn't the only name living double lives. Can you

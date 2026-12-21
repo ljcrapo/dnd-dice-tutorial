@@ -109,13 +109,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -244,13 +246,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -404,13 +408,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -541,13 +547,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -599,24 +607,33 @@ showSelect()
 ## Start the percentile spell
 
 Time to write the big one: `rollPercent`, the two-dice roll. We'll
-build it a few lines at a time, so start with the frame. Type this
-under the closing `}` of `rollDie`, above the `// in selection mode`
-comment:
+build it a few lines at a time, so start with the frame. The plan:
+hang the sign, set the stage, start the tumbles — then hand the slow
+part to a **helper**, exactly like `rollDie` does. Peek at `rollDie`
+if you forget the shape. Type this under the closing `}` of `rollDie`,
+above the `// in selection mode` comment:
 
 ```typescript
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
 function rollPercent() {
     rolling = true
     showRollScreen()
-    rolling = false
+    control.runInParallel(function () {
+        rolling = false
+    })
 }
 ```
 
-Two old friends do the setup. `rolling` is Level 4's "do not disturb"
-sign — hang it first, take it down last. Everything we add next goes
-**between** `showRollScreen()` and `rolling = false`. And
-`showRollScreen()` itself — you wrote it once, and now a second kind
-of roll reuses it for free. That's what functions are for.
+All old friends. `rolling` is Level 4's "do not disturb" sign — hang
+it first, take it down last — and since the helper finishes last, the
+sign comes down **inside** it. `showRollScreen()` — you wrote it once,
+and now a second kind of roll reuses it for free. That's what
+functions are for. And `control.runInParallel` keeps the **A** button
+awake while the slow part runs. The helper is empty for now, but it
+won't stay that way.
+
+From here on, every new line has a home: quick stage-setting goes
+**above** the helper, and the slow reveal goes **inside** it.
 
 Nothing calls `rollPercent` yet — it's a spell in the book that nobody
 casts. Next step: wire it to a button.
@@ -684,20 +701,24 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
 function rollPercent() {
     rolling = true
     showRollScreen()
-    rolling = false
+    control.runInParallel(function () {
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
@@ -843,20 +864,24 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
 function rollPercent() {
     rolling = true
     showRollScreen()
-    rolling = false
+    control.runInParallel(function () {
+        rolling = false
+    })
 }
 
 function roll() {
@@ -924,7 +949,9 @@ between.
 `showRollScreen` parked our die at center and — your own line! —
 tucked the ones die away. So slide the tens die left, and bring the
 ones die out by setting its flag to `false` this time: NOT invisible.
-Add these five lines between `showRollScreen()` and `rolling = false`:
+Moving sprites is quick work, so it goes **above** the helper. Add
+these five lines between `showRollScreen()` and the
+`control.runInParallel` line:
 
 ```typescript
     let tens = diceSprites[selected]
@@ -999,13 +1026,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -1017,7 +1046,9 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    rolling = false
+    control.runInParallel(function () {
+        rolling = false
+    })
 }
 
 function roll() {
@@ -1078,8 +1109,9 @@ showSelect()
 
 You animated one die in Level 4 — same spell, cast twice. Reminder:
 `runImageAnimation` takes the sprite, the flipbook frames, the
-milliseconds per frame, and whether to loop. Add these two lines under
-`onesDie.y = 55`:
+milliseconds per frame, and whether to loop. *Starting* an animation
+is quick — it plays all by itself — so these lines stay above the
+helper too. Add these two lines under `onesDie.y = 55`:
 
 ```typescript
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
@@ -1157,13 +1189,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -1177,7 +1211,9 @@ function rollPercent() {
     onesDie.y = 55
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
-    rolling = false
+    control.runInParallel(function () {
+        rolling = false
+    })
 }
 
 function roll() {
@@ -1237,16 +1273,20 @@ showSelect()
 ## Freeze!
 
 Same rescue as Level 4: let the dice tumble for a moment, then stop
-each one. Add these three lines under the two animation lines:
+each one. And you already know where waiting belongs — `pause` is slow
+work, and slow work is the helper's whole job. Add these three lines
+**inside** the helper, right above `rolling = false`:
 
 ```typescript
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
 ```
 
 `pause(700)` waits 0.7 seconds while the animations spin, and each
-`stopAnimation` freezes one die. Two dice, two stop lines.
+`stopAnimation` freezes one die. Two dice, two stop lines — and the
+helper carries the wait, so the **A** button stays awake with no
+presses piling up.
 
 Roll the d%: tumble, tumble, freeze. No numbers appear yet — we
 haven't rolled any! Time for the math.
@@ -1314,13 +1354,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -1334,10 +1376,12 @@ function rollPercent() {
     onesDie.y = 55
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+        rolling = false
+    })
 }
 
 function roll() {
@@ -1402,15 +1446,16 @@ The d10 is the exception: its faces read 0 to 9, so **0 is allowed**
 this time.
 
 Make an empty line above `rolling = false` (click the end of the line
-above it, press Enter). Open **Math**, drag **`randint`** there, and
+above it, press Enter) — you're still inside the helper, right where
+the dice just froze. Open **Math**, drag **`randint`** there, and
 turn `randint(0, 10)` into the tens die: change the 10 to a 9, and
 type `let tensRoll = ` in front. Make the ones die the same way on the
 next line. Then type the total line — `*` means times:
 
 ```typescript
-    let tensRoll = randint(0, 9)
-    let onesRoll = randint(0, 9)
-    let total = tensRoll * 10 + onesRoll
+        let tensRoll = randint(0, 9)
+        let onesRoll = randint(0, 9)
+        let total = tensRoll * 10 + onesRoll
 ```
 
 Each tens-die point is worth ten, so `tensRoll * 10`. Rolled 7 and 4?
@@ -1480,13 +1525,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -1500,13 +1547,15 @@ function rollPercent() {
     onesDie.y = 55
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
-    let tensRoll = randint(0, 9)
-    let onesRoll = randint(0, 9)
-    let total = tensRoll * 10 + onesRoll
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+        let tensRoll = randint(0, 9)
+        let onesRoll = randint(0, 9)
+        let total = tensRoll * 10 + onesRoll
+        rolling = false
+    })
 }
 
 function roll() {
@@ -1572,19 +1621,19 @@ Open **Logic** and drag the **`if`** card onto an empty line under
 your `total` line. You get:
 
 ```typescript
-    if (true) {
+        if (true) {
 
-    }
+        }
 ```
 
 Fill the hole: replace `true` with the question `total == 0`. Then put
 a comment and the fix inside the braces:
 
 ```typescript
-    if (total == 0) {
-        // rolling 00 and 0 counts as 100, just like real dice
-        total = 100
-    }
+        if (total == 0) {
+            // rolling 00 and 0 counts as 100, just like real dice
+            total = 100
+        }
 ```
 
 Why the comment? Because future-you will read `total = 100` and wonder
@@ -1653,13 +1702,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -1673,17 +1724,19 @@ function rollPercent() {
     onesDie.y = 55
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
-    let tensRoll = randint(0, 9)
-    let onesRoll = randint(0, 9)
-    let total = tensRoll * 10 + onesRoll
-    if (total == 0) {
-        // rolling 00 and 0 counts as 100, just like real dice
-        total = 100
-    }
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+        let tensRoll = randint(0, 9)
+        let onesRoll = randint(0, 9)
+        let total = tensRoll * 10 + onesRoll
+        if (total == 0) {
+            // rolling 00 and 0 counts as 100, just like real dice
+            total = 100
+        }
+        rolling = false
+    })
 }
 
 function roll() {
@@ -1750,15 +1803,16 @@ One twist for the tens die: `printCenter` wants words, and the face
 should say "70", not 7. So we glue — `"" + tensRoll` turns the number
 7 into the words "7", then `+ "0"` sticks a zero on the end: "70". And
 if `tensRoll` is 0? You get "00", exactly like a real tens die. Add
-all six lines under the `if` block's closing `}`:
+all six lines under the `if` block's closing `}`, still inside the
+helper:
 
 ```typescript
-    let tensFace = diceArt.d10tens.clone()
-    tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
-    tens.setImage(tensFace)
-    let onesFace = diceArt.d10.clone()
-    onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
-    onesDie.setImage(onesFace)
+        let tensFace = diceArt.d10tens.clone()
+        tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
+        tens.setImage(tensFace)
+        let onesFace = diceArt.d10.clone()
+        onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
+        onesDie.setImage(onesFace)
 ```
 
 Same three moves, twice. Roll the d%: two numbers land on two dice!
@@ -1827,13 +1881,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -1847,23 +1903,25 @@ function rollPercent() {
     onesDie.y = 55
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
-    let tensRoll = randint(0, 9)
-    let onesRoll = randint(0, 9)
-    let total = tensRoll * 10 + onesRoll
-    if (total == 0) {
-        // rolling 00 and 0 counts as 100, just like real dice
-        total = 100
-    }
-    let tensFace = diceArt.d10tens.clone()
-    tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
-    tens.setImage(tensFace)
-    let onesFace = diceArt.d10.clone()
-    onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
-    onesDie.setImage(onesFace)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+        let tensRoll = randint(0, 9)
+        let onesRoll = randint(0, 9)
+        let total = tensRoll * 10 + onesRoll
+        if (total == 0) {
+            // rolling 00 and 0 counts as 100, just like real dice
+            total = 100
+        }
+        let tensFace = diceArt.d10tens.clone()
+        tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
+        tens.setImage(tensFace)
+        let onesFace = diceArt.d10.clone()
+        onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
+        onesDie.setImage(onesFace)
+        rolling = false
+    })
 }
 
 function roll() {
@@ -1925,11 +1983,11 @@ showSelect()
 The game should announce the total. Grab the background — the same
 first move as every screen function — and print the sum low on the
 screen, under the dice. Add these two lines right above
-`rolling = false`:
+`rolling = false`, the helper's grand finale:
 
 ```typescript
-    let bg = scene.backgroundImage()
-    bg.printCenter("= " + total, 85, 1, image.font8)
+        let bg = scene.backgroundImage()
+        bg.printCenter("= " + total, 85, 1, image.font8)
 ```
 
 `printCenter`, same four inputs as always: the words (glued with `+`),
@@ -2000,13 +2058,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -2020,25 +2080,27 @@ function rollPercent() {
     onesDie.y = 55
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
-    let tensRoll = randint(0, 9)
-    let onesRoll = randint(0, 9)
-    let total = tensRoll * 10 + onesRoll
-    if (total == 0) {
-        // rolling 00 and 0 counts as 100, just like real dice
-        total = 100
-    }
-    let tensFace = diceArt.d10tens.clone()
-    tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
-    tens.setImage(tensFace)
-    let onesFace = diceArt.d10.clone()
-    onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
-    onesDie.setImage(onesFace)
-    let bg = scene.backgroundImage()
-    bg.printCenter("= " + total, 85, 1, image.font8)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+        let tensRoll = randint(0, 9)
+        let onesRoll = randint(0, 9)
+        let total = tensRoll * 10 + onesRoll
+        if (total == 0) {
+            // rolling 00 and 0 counts as 100, just like real dice
+            total = 100
+        }
+        let tensFace = diceArt.d10tens.clone()
+        tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
+        tens.setImage(tensFace)
+        let onesFace = diceArt.d10.clone()
+        onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
+        onesDie.setImage(onesFace)
+        let bg = scene.backgroundImage()
+        bg.printCenter("= " + total, 85, 1, image.font8)
+        rolling = false
+    })
 }
 
 function roll() {
@@ -2176,13 +2238,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // a percentile roll is two d10s: a tens die (00-90) and a ones die (0-9)
@@ -2196,25 +2260,27 @@ function rollPercent() {
     onesDie.y = 55
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
-    let tensRoll = randint(0, 9)
-    let onesRoll = randint(0, 9)
-    let total = tensRoll * 10 + onesRoll
-    if (total == 0) {
-        // rolling 00 and 0 counts as 100, just like real dice
-        total = 100
-    }
-    let tensFace = diceArt.d10tens.clone()
-    tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
-    tens.setImage(tensFace)
-    let onesFace = diceArt.d10.clone()
-    onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
-    onesDie.setImage(onesFace)
-    let bg = scene.backgroundImage()
-    bg.printCenter("= " + total, 85, 1, image.font8)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
+        let tensRoll = randint(0, 9)
+        let onesRoll = randint(0, 9)
+        let total = tensRoll * 10 + onesRoll
+        if (total == 0) {
+            // rolling 00 and 0 counts as 100, just like real dice
+            total = 100
+        }
+        let tensFace = diceArt.d10tens.clone()
+        tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
+        tens.setImage(tensFace)
+        let onesFace = diceArt.d10.clone()
+        onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
+        onesDie.setImage(onesFace)
+        let bg = scene.backgroundImage()
+        bg.printCenter("= " + total, 85, 1, image.font8)
+        rolling = false
+    })
 }
 
 function roll() {

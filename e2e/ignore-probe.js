@@ -2,7 +2,7 @@ const { chromium } = require("playwright");
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
-  await p.goto("https://arcade.makecode.com/#tutorial:https://makecode.com/_Cck52JJu0Xxw", { timeout: 60000 });
+  await p.goto("https://arcade.makecode.com/#tutorial:https://makecode.com/_dsvCKW5sfJu9", { timeout: 60000 });
   await p.waitForSelector(".tutorial-step-content", { timeout: 90000 });
   await p.waitForTimeout(6000);
   await p.getByRole("button", { name: "Ok" }).first().click().catch(() => {});

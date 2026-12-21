@@ -1742,4 +1742,4 @@ Look at that carousel glide! Today you learned:
 One thing still bugs me: the roll number appears *instantly*. Real
 dice **tumble**. Next level: animation!
 
-**[▶ Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_dsvCKW5sfJu9)**
+**[▶ Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_UhkgTD0v61Kg)**

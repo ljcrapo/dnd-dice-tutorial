@@ -54,13 +54,15 @@ function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
     animation.runImageAnimation(die, diceSpins[selected], 60, true)
-    pause(700)
-    animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
-    let roll = randint(1, diceSides[selected])
-    let face = diceFaces[selected].clone()
-    face.printCenter("" + roll, numberY[selected], 15, image.font8)
-    die.setImage(face)
-    rolling = false
+    control.runInParallel(function () {
+        pause(700)
+        animation.stopAnimation(animation.AnimationTypes.ImageAnimation, die)
+        let roll = randint(1, diceSides[selected])
+        let face = diceFaces[selected].clone()
+        face.printCenter("" + roll, numberY[selected], 15, image.font8)
+        die.setImage(face)
+        rolling = false
+    })
 }
 
 // in selection mode the dice glide sideways toward their carousel spots
