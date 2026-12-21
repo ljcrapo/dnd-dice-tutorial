@@ -2,8 +2,8 @@
 
 ### @explicitHints true
 
-```package
-dnd-dice-art=github:ljcrapo/dnd-dice-art#v0.0.1
+```assetjson
+//ASSETS_GOES_HERE
 ```
 
 ```template
@@ -19,18 +19,21 @@ Right now a roll appears instantly. Where's the drama? A real die
 **tumbles** across the table while the whole party holds its breath.
 This level adds the tumble.
 
-Here's the secret: a game animation is a **flipbook**. `diceArt` hides
-six extra drawings of every die — the same shape turned to six
-different angles. Flip through them fast and your eyes see a spinning
-die.
+Here's the secret: a game animation is a **flipbook**. Your project's
+assets hold a hidden treasure next to every die picture: a **spin
+animation** — the same shape turned to four different angles. Flip
+through the pages fast and your eyes see a spinning die. (After the
+level, find them in the **Assets** tab — you can even redraw the
+pages.)
 
 This level's quest: tumble... wait for it... **reveal**.
 
 ## An array of flipbooks
 
 You've built arrays of numbers (`diceSides`), words (`diceNames`), and
-pictures (`diceFaces`). New twist: `diceArt.d4Spin` is an array of
-**six images** — the d4's flipbook pages. An array can hold anything,
+pictures (`diceFaces`). New twist: `` assets.animation`d4 spin` ``
+fetches the "d4 spin" animation from your Assets tab as an array of
+**four images** — the flipbook's pages. An array can hold anything,
 even other arrays!
 
 Let's line up all six flipbooks in the same order as everything else,
@@ -39,7 +42,7 @@ press Enter, and type (one long line — arrays can't be dragged from
 the toolbox):
 
 ```typescript
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 ```
 
 Later, `diceSpins[selected]` will hand us the right flipbook — the
@@ -51,8 +54,8 @@ shows the whole program.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -186,8 +189,8 @@ full program if you're lost.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -307,8 +310,8 @@ showRoll." Good eye, TypeScript — we fix that next step.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -428,8 +431,8 @@ yet. Exactly right.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -547,8 +550,8 @@ name. We fill every hole next step.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -668,8 +671,8 @@ probably learn to stop it.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -788,8 +791,8 @@ step.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -911,8 +914,8 @@ number yet, though. Reveal time.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1036,8 +1039,8 @@ Check: ▶, roll — tumble, freeze, NUMBER! It works!
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1177,8 +1180,8 @@ reads it. The buttons learn to read next.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1311,8 +1314,8 @@ the mash test! **B** needs the same lesson first.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1452,8 +1455,8 @@ Next step: the trial.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1643,8 +1646,8 @@ freeze... ONE number. One roll, no matter how hard you mash. Try
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1770,8 +1773,8 @@ suspense lasts? When you've suffered enough, change them **back to
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]

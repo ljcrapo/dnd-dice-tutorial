@@ -80,13 +80,22 @@ git history (one commit per stage, each a tutorial activity's end state).
 - Side quests (optional syntax deep-dives on the map): `tutorials/src/
   sidequest-strings.md` (off level 1) and `sidequest-functions.md` (off
   level 2). Same build pipeline; template-only splice, no next-link.
-- Dice art for tutorials comes from the extension repo
-  https://github.com/ljcrapo/dnd-dice-art via a ```package block pinned
-  to #v0.0.1 (embedding it via customts blew the 128 KB tutorial limit
-  once hints grew). If art changes: regenerate game/art.ts, copy to the
-  art repo, commit, tag a NEW version (vX.Y.Z), push tag, update the
-  pins in tutorials/src/level{3,4,5}.md. game/ still uses its local
-  art.ts copy for offline builds.
+- Dice art is now REAL PROJECT ASSETS (user-editable in the Asset
+  Editor): `tools/gen-assets.js` converts game/art.ts into
+  game/images.g.jres + images.g.ts (byte-exact pxt formats — note the
+  quirks: f4 images are column-major base64-of-raw; animations are
+  ROW-major and base64-of-a-HEX-STRING with interval/w/h/count LE16
+  header) plus tools/assets.json, which build-tutorial.js splices into
+  each ```assetjson block. Code refs use assets.image`d4` /
+  assets.animation`d4 spin` (displayName lookup, case-sensitive).
+  Spins are 4 frames (6 blew the 128 KB limit; level5 sits at ~126 KB
+  — watch the build output when hints grow). The editor regenerates
+  images.g.ts from the jres, but mkc does NOT — keep both in game/.
+  Art change pipeline: gen-art.js -> gen-assets.js -> build-tutorial.js
+  -> republish. The old dnd-dice-art extension repo stays up ONLY for
+  previously published shares; new content must not reference it.
+  The Assets tab is NOT reachable during a tutorial (editor chrome is
+  locked) — prose must say "after the level" for asset editing.
 ## Publishing (verified against pxt source, Dec 2026)
 
 - The repo is public at https://github.com/ljcrapo/dnd-dice-tutorial

@@ -2,8 +2,8 @@
 
 ### @explicitHints true
 
-```package
-dnd-dice-art=github:ljcrapo/dnd-dice-art#v0.0.1
+```assetjson
+//ASSETS_GOES_HERE
 ```
 
 ```template
@@ -16,8 +16,9 @@ Your Level 2 dice menu is loaded — and it works! But it's all text,
 and D&D dice are *shapes*: the triangle d4, the diamond d8, the mighty
 hexagon d20.
 
-Good news: pixel art for all six dice is already hiding inside this
-level, packed in a chest called `diceArt`.
+Good news: pixel art for all six dice is already waiting inside this
+level — as real **assets**, the same kind you could draw yourself in
+the Asset Editor.
 
 This level's quest: turn the text menu into a **carousel** — a row of
 dice sprites that **glides** sideways when you scroll, with the chosen
@@ -25,17 +26,22 @@ die always in the center. Let's go!
 
 ## A chest full of art
 
-First, let's grab the art. `diceArt` is a labeled chest, and the dot
-reaches inside it: `diceArt.d4` means "the d4 picture inside the
-`diceArt` chest" — the same way `game.splash` means "the splash
-function inside `game`."
+The dice live in your project's **assets** — named pictures stored
+right alongside your code. (When you finish this level you'll be in
+the full editor, where the **Assets** tab lets you open and repaint
+every one of them. Your edits show up in the game automatically!)
+
+To use an asset in code, you fetch it by name: `` assets.image`d4` `` means
+"grab the picture named d4 from the Assets tab." Note the slanted
+**backticks** around the name (top-left key on the keyboard) — not
+regular quotes!
 
 Click at the end of your `diceSides` line, press Enter, and add two
 more lists:
 
 ```typescript
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 ```
 
 A list can hold pictures, not only numbers and words! And look how the
@@ -48,7 +54,7 @@ one die per spot.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 
 let selected = 0
 let mode = "select"
@@ -135,7 +141,7 @@ the same monster stat table.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -229,7 +235,7 @@ So the code in the braces runs 5 times, with `i` going 0, 1, 2, 3, 4.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -320,7 +326,7 @@ in our lists. That's the for loop's superpower over `repeat`.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -393,7 +399,7 @@ showSelect()
 Each lap of the loop should print one die's name onto its picture.
 But careful — printing on a picture **changes its pixels forever**,
 like writing on a photo in permanent marker. If we print "d4" straight
-onto `diceArt.d4`, then later print a roll number on it too, the ink
+onto `` assets.image`d4` ``, then later print a roll number on it too, the ink
 piles up: name under number, a smudgy mess.
 
 The fix: `.clone()` makes a **copy** of a picture, and we scribble on
@@ -417,7 +423,7 @@ of the triangle. Lap two: "d6" on the square...
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -518,7 +524,7 @@ on the exact same spot. We'll deal with that.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -623,7 +629,7 @@ parallel with every other list. The pattern holds!
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -751,7 +757,7 @@ sit inside.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -861,7 +867,7 @@ Press ▶: the dice pile now sits inside the white frame. Still stacked
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -977,7 +983,7 @@ not while you're admiring a roll.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1101,7 +1107,7 @@ the heartbeat repositions the dice every frame now. **Delete the
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1210,7 +1216,7 @@ back.)
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1328,7 +1334,7 @@ carousel is still visible. Two steps to fix that.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1441,7 +1447,7 @@ press A, then B — everyone hides, everyone comes back.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -1568,7 +1574,7 @@ the number off — see why we reset the faces?).
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]

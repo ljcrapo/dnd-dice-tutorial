@@ -2,8 +2,8 @@
 
 ### @explicitHints true
 
-```package
-dnd-dice-art=github:ljcrapo/dnd-dice-art#v0.0.1
+```assetjson
+//ASSETS_GOES_HERE
 ```
 
 ```template
@@ -138,8 +138,8 @@ Lost? The lightbulb shows the whole thing (test line already deleted).
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -345,8 +345,8 @@ Lost? The lightbulb shows the whole thing — shadow included.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -486,8 +486,8 @@ Lost? The lightbulb shows the whole thing.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]

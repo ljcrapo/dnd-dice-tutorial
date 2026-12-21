@@ -270,4 +270,4 @@ every piece **does**:
 Next level: a real D&D set has six different dice. We'll build a menu
 to pick any of them — and meet **arrays** and **if statements**.
 
-**[▶ Start Level 2](https://arcade.makecode.com/#tutorial:https://makecode.com/_EcUAgbLWkJtm)**
+**[▶ Start Level 2](https://arcade.makecode.com/#tutorial:https://makecode.com/_2rhi5pXa50dg)**

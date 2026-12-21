@@ -2,8 +2,8 @@
 
 ### @explicitHints true
 
-```package
-dnd-dice-art=github:ljcrapo/dnd-dice-art#v0.0.1
+```assetjson
+//ASSETS_GOES_HERE
 ```
 
 ```template
@@ -58,8 +58,8 @@ in case you get lost.)
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -170,17 +170,17 @@ showSelect()
 
 Four facts to go, one per list:
 
-- **Picture:** the art box has `diceArt.d10tens` — a second d10 drawn
+- **Picture:** the art box has `` assets.image`d10 tens` `` — a second d10 drawn
   in its own color, the classic tens die.
-- **Spin frames:** `diceArt.d10tensSpin`, its tumbling flipbook.
+- **Spin frames:** `` assets.animation`d10 tens spin` ``, its tumbling flipbook.
 - **Text spots:** it's the same kite shape as the d10, so text looks
   centered at the same heights: `12` and `12`.
 
 Add one entry to the **end** of each list, inside the `]`:
 
 ```typescript
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
 ```
@@ -195,8 +195,8 @@ die, six facts, all lined up.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -337,7 +337,7 @@ Add these lines right under the closing `}` of your sprite-making
 
 ```typescript
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 ```
 
@@ -353,8 +353,8 @@ Press ▶: nothing looks different. A hidden die is doing its job.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -373,7 +373,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -490,8 +490,8 @@ sight. Only the percentile roll will ever wake it.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -510,7 +510,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -644,8 +644,8 @@ casts. Next step: wire it to a button.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -664,7 +664,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -807,8 +807,8 @@ ceremony.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -827,7 +827,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -969,8 +969,8 @@ Press ▶, pick the d%, press **A**: two ten-siders, side by side.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -989,7 +989,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -1114,8 +1114,8 @@ is quick — it plays all by itself — so these lines stay above the
 helper too. Add these two lines under `onesDie.y = 55`:
 
 ```typescript
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
 ```
 
 Why 60 **and** 50? Flip both at the same speed and the dice tumble in
@@ -1132,8 +1132,8 @@ Press **B** — the d% is *still* spinning in the menu! We said loop
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -1152,7 +1152,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -1209,8 +1209,8 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
     control.runInParallel(function () {
         rolling = false
     })
@@ -1297,8 +1297,8 @@ haven't rolled any! Time for the math.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -1317,7 +1317,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -1374,8 +1374,8 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
     control.runInParallel(function () {
         pause(700)
         animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
@@ -1468,8 +1468,8 @@ say 0. What should a 0 become?
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -1488,7 +1488,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -1545,8 +1545,8 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
     control.runInParallel(function () {
         pause(700)
         animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
@@ -1645,8 +1645,8 @@ why a zero turns into a hundred. Now future-you knows.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -1665,7 +1665,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -1722,8 +1722,8 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
     control.runInParallel(function () {
         pause(700)
         animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
@@ -1807,10 +1807,10 @@ all six lines under the `if` block's closing `}`, still inside the
 helper:
 
 ```typescript
-        let tensFace = diceArt.d10tens.clone()
+        let tensFace = assets.image`d10 tens`.clone()
         tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
         tens.setImage(tensFace)
-        let onesFace = diceArt.d10.clone()
+        let onesFace = assets.image`d10`.clone()
         onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
         onesDie.setImage(onesFace)
 ```
@@ -1824,8 +1824,8 @@ Add them in your head... or make the game do it.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -1844,7 +1844,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -1901,8 +1901,8 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
     control.runInParallel(function () {
         pause(700)
         animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
@@ -1914,10 +1914,10 @@ function rollPercent() {
             // rolling 00 and 0 counts as 100, just like real dice
             total = 100
         }
-        let tensFace = diceArt.d10tens.clone()
+        let tensFace = assets.image`d10 tens`.clone()
         tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
         tens.setImage(tensFace)
-        let onesFace = diceArt.d10.clone()
+        let onesFace = assets.image`d10`.clone()
         onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
         onesDie.setImage(onesFace)
         rolling = false
@@ -2001,8 +2001,8 @@ Roll it: **70** and **4**... **= 74**. The percentile roll is done.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -2021,7 +2021,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -2078,8 +2078,8 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
     control.runInParallel(function () {
         pause(700)
         animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
@@ -2091,10 +2091,10 @@ function rollPercent() {
             // rolling 00 and 0 counts as 100, just like real dice
             total = 100
         }
-        let tensFace = diceArt.d10tens.clone()
+        let tensFace = assets.image`d10 tens`.clone()
         tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
         tens.setImage(tensFace)
-        let onesFace = diceArt.d10.clone()
+        let onesFace = assets.image`d10`.clone()
         onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
         onesDie.setImage(onesFace)
         let bg = scene.backgroundImage()
@@ -2181,8 +2181,8 @@ change both lines **back to `(0, 9)`** — no loaded dice at this table.
 // 100 means the percentile roll: two d10s (a tens die and a ones die)
 const diceSides = [4, 6, 8, 10, 12, 20, 100]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20", "d%"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20, diceArt.d10tens]
-const diceSpins = [diceArt.d4Spin, diceArt.d6Spin, diceArt.d8Spin, diceArt.d10Spin, diceArt.d12Spin, diceArt.d20Spin, diceArt.d10tensSpin]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`, assets.image`d10 tens`]
+const diceSpins = [assets.animation`d4 spin`, assets.animation`d6 spin`, assets.animation`d8 spin`, assets.animation`d10 spin`, assets.animation`d12 spin`, assets.animation`d20 spin`, assets.animation`d10 tens spin`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13, 12]
 const numberY = [15, 12, 12, 12, 12, 12, 12]
@@ -2201,7 +2201,7 @@ for (let i = 0; i < diceFaces.length; i++) {
 }
 
 // extra die that only appears during a percentile roll (the ones die)
-let onesDie = sprites.create(diceArt.d10)
+let onesDie = sprites.create(assets.image`d10`)
 onesDie.setFlag(SpriteFlag.Invisible, true)
 
 function showSelect() {
@@ -2258,8 +2258,8 @@ function rollPercent() {
     onesDie.setFlag(SpriteFlag.Invisible, false)
     onesDie.x = 102
     onesDie.y = 55
-    animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
-    animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
+    animation.runImageAnimation(tens, assets.animation`d10 tens spin`, 60, true)
+    animation.runImageAnimation(onesDie, assets.animation`d10 spin`, 50, true)
     control.runInParallel(function () {
         pause(700)
         animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
@@ -2271,10 +2271,10 @@ function rollPercent() {
             // rolling 00 and 0 counts as 100, just like real dice
             total = 100
         }
-        let tensFace = diceArt.d10tens.clone()
+        let tensFace = assets.image`d10 tens`.clone()
         tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
         tens.setImage(tensFace)
-        let onesFace = diceArt.d10.clone()
+        let onesFace = assets.image`d10`.clone()
         onesFace.printCenter("" + onesRoll, 12, 15, image.font8)
         onesDie.setImage(onesFace)
         let bg = scene.backgroundImage()

@@ -5,7 +5,8 @@
         "device": "*"
     },
     "files": [
-        "art.ts",
+        "images.g.jres",
+        "images.g.ts",
         "main.ts"
     ],
     "supportedTargets": [

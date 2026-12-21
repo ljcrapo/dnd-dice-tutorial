@@ -43,6 +43,9 @@ if (!process.argv[2]) {
     if (!fs.existsSync(src)) continue;
     let md = fs.readFileSync(src, "utf8");
     md = md.replace("//TEMPLATE_GOES_HERE", read(sq.template).trimEnd());
+    if (md.includes("//ASSETS_GOES_HERE")) {
+      md = md.replace("//ASSETS_GOES_HERE", read("tools/assets.json").trimEnd());
+    }
     fs.writeFileSync(path.join(root, `${sq.id}.md`), md);
     console.log(`wrote ${sq.id}.md ${md.length} bytes`);
   }
@@ -54,6 +57,9 @@ for (const n of levels) {
   if (md.includes("//TEMPLATE_GOES_HERE")) {
     const template = read(`tutorials/templates/level${n}.ts`).trimEnd();
     md = md.replace("//TEMPLATE_GOES_HERE", template);
+  }
+  if (md.includes("//ASSETS_GOES_HERE")) {
+    md = md.replace("//ASSETS_GOES_HERE", read("tools/assets.json").trimEnd());
   }
   if (md.includes("%NEXT_LEVEL_URL%")) {
     const next = urls[`level${n + 1}`];

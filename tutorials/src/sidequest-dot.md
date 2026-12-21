@@ -2,8 +2,8 @@
 
 ### @explicitHints true
 
-```package
-dnd-dice-art=github:ljcrapo/dnd-dice-art#v0.0.1
+```assetjson
+//ASSETS_GOES_HERE
 ```
 
 ```template
@@ -48,13 +48,13 @@ Time to learn all three meanings, using lines **you already wrote**.
 Look near the top of your file:
 
 ```typescript
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 ```
 
-`diceArt` is a **chest of stuff** — a box the dice-art extension
-packed full of pictures. `diceArt.d4` means "reach into the `diceArt`
-chest and point at the thing labeled `d4`." The dot is your hand
-going in.
+`assets` is a **chest of stuff** — the box holding everything in your
+Assets tab. `assets.image` means "reach into the `assets` chest for
+its picture-fetcher" — the dot is your hand going in — and the
+backticked name tells the fetcher which picture to bring back.
 
 Your file reaches into chests all over the place:
 
@@ -69,7 +69,7 @@ lives in the `SpriteFlag` chest. The A button lives in the
 `controller` chest.
 
 And here's the big clue about meaning 1: **nothing happens**.
-`diceArt.d4` doesn't draw, roll, or move anything — it only points at
+`` assets.image`d4` `` doesn't draw, roll, or move anything — it only points at
 something that lives inside. (The official coder word for a chest
 like this is a **namespace**.)
 
@@ -138,7 +138,7 @@ these questions **in order**:
 1. **Parentheses right after it?** It's an **action** (meaning 2).
    Something is being done to the thing before the dot.
 2. **No parentheses — is the word before the dot a chest?** Chests
-   are names you never created yourself: `diceArt`, `image`, `game`,
+   are names you never created yourself: `assets`, `image`, `game`,
    `controller`, `SpriteFlag`, `SpriteKind`. You're **reaching in**
    (meaning 1).
 3. **Neither?** Then the thing before the dot is something *you*
@@ -184,7 +184,7 @@ confirmed. Lost? The lightbulb shows the whole thing.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -300,7 +300,7 @@ chosen one sitting inside the box.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -425,7 +425,7 @@ counted the dice. The list counted itself, and you read its sheet.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -538,7 +538,7 @@ Press ▶ — straight to the carousel, no number. Clean lab.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -655,13 +655,14 @@ step at a time. Let's forge one of our own. At the very bottom of
 the file, below `showSelect()`, add these three lines:
 
 ```typescript
-let test = diceArt.d4.clone()
+let test = assets.image`d4`.clone()
 test.printCenter("?!", 15, 15, image.font8)
 diceSprites[0].setImage(test)
 ```
 
-Decode line 1's chain: reach into `diceArt` and grab the `d4` picture
-(meaning 1), then `.clone()` — copy the thing you grabbed (meaning 2).
+Decode line 1's chain: reach into the `assets` chest for the fetcher
+(meaning 1), it brings back the `d4` picture, then `.clone()` — copy
+the thing you grabbed (meaning 2).
 Line 2 stamps "?!" on the copy — `printCenter` wants the same four
 inputs as always: words, how far down, color, font. Line 3 hands the
 stamped copy to the first sprite.
@@ -674,7 +675,7 @@ name. You read a chain, then you built one.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -769,7 +770,7 @@ controller.B.onEvent(ControllerButtonEvent.Pressed, function () {
 
 showSelect()
 
-let test = diceArt.d4.clone()
+let test = assets.image`d4`.clone()
 test.printCenter("?!", 15, 15, image.font8)
 diceSprites[0].setImage(test)
 ```
@@ -792,7 +793,7 @@ now exactly the game you finished Level 3 with.
 ```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
-const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
+const diceFaces = [assets.image`d4`, assets.image`d6`, assets.image`d8`, assets.image`d10`, assets.image`d12`, assets.image`d20`]
 // where text looks centered on each face (triangles are roomier lower down)
 const labelY = [17, 13, 13, 12, 13, 13]
 const numberY = [15, 12, 12, 12, 12, 12]
@@ -936,7 +937,7 @@ The dot will never fool you again. Three meanings:
 
 | Meaning | Looks like | The giveaway |
 |---|---|---|
-| 1. Reaching into a chest | `diceArt.d4` | a chest name before the dot |
+| 1. Reaching into a chest | `` assets.image`d4` `` | a chest name before the dot |
 | 2. Doing something TO a thing | `face.printCenter(...)` | parentheses after |
 | 3. A thing's stat | `s.x`, `diceFaces.length` | no parens, no chest |
 
