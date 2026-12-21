@@ -185,7 +185,7 @@ game.splash("" + excited)
 Now the big secret. Look inside your **left button** event. It starts
 with:
 
-```typescript-ignore
+```typescript
 if (mode == "select") {
 ```
 
@@ -287,7 +287,7 @@ Prove it with your bottled boolean. First, **delete** the
 `game.splash("" + picking)` line. Then open the **Logic** category and
 drag the **`if`** card onto that empty line. You get:
 
-```typescript-ignore
+```typescript
 if (true) {
 
 }
@@ -951,7 +951,7 @@ Time to test your boolean sight. For each line below, predict:
 **true or false?** Don't type them yet — read, think, commit to an
 answer.
 
-```typescript-ignore
+```typescript
 5 > 1
 "d6" == "d20"
 !(2 > 10)

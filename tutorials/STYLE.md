@@ -85,6 +85,12 @@ are better than statements. Never say "simply" or "just".
 - The level's finished code must EXACTLY match the next level's template
   (`tutorials/templates/level<N+1>.ts`; level 5 ends at `game/main.ts`).
   Every line of that file must be accounted for by some step.
-- Code fences: ```` ```typescript ````. Fragments that aren't valid
-  standalone statements use ```` ```typescript-ignore ````.
+- Code fences: ```` ```typescript ```` for EVERY code block — including
+  fragments, quoted lines, and deliberately-broken examples. NEVER use
+  ```` ```typescript-ignore ````: the tutorial pane only styles
+  `lang-typescript`/`lang-python` blocks as wrapped code cards; `-ignore`
+  renders as bare unstyled `<pre>` text that overflows the sidebar with no
+  scrollbar (verified in the live editor, Dec 2026). Tutorial snippets are
+  never compiled by the runner, so broken examples are safe in plain
+  `typescript` fences.
 - Target length: 10–16 steps per level. A step with zero code is fine.

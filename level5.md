@@ -579,7 +579,7 @@ away. Add this same line in **two** places — inside `showSelect`,
 right under its last `bg.printCenter` line, and inside
 `showRollScreen`, right under its last `bg.printCenter` line:
 
-```typescript-ignore
+```typescript
     onesDie.setFlag(SpriteFlag.Invisible, true)
 ```
 
@@ -1034,7 +1034,7 @@ tucked the ones die away. So slide the tens die left, and bring the
 ones die out by setting its flag to `false` this time: NOT invisible.
 Add these five lines between `showRollScreen()` and `rolling = false`:
 
-```typescript-ignore
+```typescript
     let tens = diceSprites[selected]
     tens.x = 58
     onesDie.setFlag(SpriteFlag.Invisible, false)
@@ -1189,7 +1189,7 @@ You animated one die in Level 4 — same spell, cast twice. Reminder:
 milliseconds per frame, and whether to loop. Add these two lines under
 `onesDie.y = 55`:
 
-```typescript-ignore
+```typescript
     animation.runImageAnimation(tens, diceArt.d10tensSpin, 60, true)
     animation.runImageAnimation(onesDie, diceArt.d10Spin, 50, true)
 ```
@@ -1347,7 +1347,7 @@ showSelect()
 Same rescue as Level 4: let the dice tumble for a moment, then stop
 each one. Add these three lines under the two animation lines:
 
-```typescript-ignore
+```typescript
     pause(700)
     animation.stopAnimation(animation.AnimationTypes.ImageAnimation, tens)
     animation.stopAnimation(animation.AnimationTypes.ImageAnimation, onesDie)
@@ -1515,7 +1515,7 @@ turn `randint(0, 10)` into the tens die: change the 10 to a 9, and
 type `let tensRoll = ` in front. Make the ones die the same way on the
 next line. Then type the total line — `*` means times:
 
-```typescript-ignore
+```typescript
     let tensRoll = randint(0, 9)
     let onesRoll = randint(0, 9)
     let total = tensRoll * 10 + onesRoll
@@ -1679,7 +1679,7 @@ the best roll there is. Your code needs that house rule.
 Open **Logic** and drag the **`if`** card onto an empty line under
 your `total` line. You get:
 
-```typescript-ignore
+```typescript
     if (true) {
 
     }
@@ -1688,7 +1688,7 @@ your `total` line. You get:
 Fill the hole: replace `true` with the question `total == 0`. Then put
 a comment and the fix inside the braces:
 
-```typescript-ignore
+```typescript
     if (total == 0) {
         // rolling 00 and 0 counts as 100, just like real dice
         total = 100
@@ -1860,7 +1860,7 @@ should say "70", not 7. So we glue — `"" + tensRoll` turns the number
 if `tensRoll` is 0? You get "00", exactly like a real tens die. Add
 all six lines under the `if` block's closing `}`:
 
-```typescript-ignore
+```typescript
     let tensFace = diceArt.d10tens.clone()
     tensFace.printCenter("" + tensRoll + "0", 12, 15, image.font8)
     tens.setImage(tensFace)
@@ -2035,7 +2035,7 @@ first move as every screen function — and print the sum low on the
 screen, under the dice. Add these two lines right above
 `rolling = false`:
 
-```typescript-ignore
+```typescript
     let bg = scene.backgroundImage()
     bg.printCenter("= " + total, 85, 1, image.font8)
 ```

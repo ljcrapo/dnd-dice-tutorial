@@ -307,7 +307,7 @@ way: a list **knows its own length**. You've secretly met it already —
 Change the `5` to `diceFaces.length`, so the first line of your loop
 reads:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < diceFaces.length; i++) {
 ```
 
@@ -609,7 +609,7 @@ Now the new move: `.push` adds something to the **end** of a list.
 Inside the loop, replace your `let mySprite = ` line so the last two
 lines of the loop are:
 
-```typescript-ignore
+```typescript
     labeledFaces.push(face)
     diceSprites.push(sprites.create(face))
 ```
@@ -731,7 +731,7 @@ the big text name in the middle is old news. Three small edits inside
    line.
 2. On its empty line, type a new one:
 
-```typescript-ignore
+```typescript
     bg.drawRect(60, 35, 40, 40, 1)
 ```
 
@@ -835,7 +835,7 @@ of them — and pressing B has to bring them back.
 Add this loop at the end of `showSelect`, right before its closing
 `}`:
 
-```typescript-ignore
+```typescript
     for (let i = 0; i < diceSprites.length; i++) {
         diceSprites[i].setFlag(SpriteFlag.Invisible, false)
         diceSprites[i].setImage(labeledFaces[i])
@@ -1067,7 +1067,7 @@ showSelect()
 
 The star of the level. Inside the `if`, add:
 
-```typescript-ignore
+```typescript
         for (let i = 0; i < diceSprites.length; i++) {
             let target = 80 + (i - selected) * 40
             let s = diceSprites[i]
@@ -1315,7 +1315,7 @@ edits:
 
 The top of `showRoll` should now read:
 
-```typescript-ignore
+```typescript
     bg.printCenter(diceNames[selected], 10, 1, image.font8)
     bg.printCenter("A roll again    B back", 105, 1, image.font5)
 ```
@@ -1421,7 +1421,7 @@ On the roll screen, only the chosen die matters — the other five
 should vanish. Add this loop at the end of `showRoll`, before its
 closing `}`:
 
-```typescript-ignore
+```typescript
     for (let i = 0; i < diceSprites.length; i++) {
         diceSprites[i].setFlag(SpriteFlag.Invisible, i != selected)
     }
@@ -1537,7 +1537,7 @@ The finale: park the chosen die center stage and stamp the roll onto
 its face. Add this at the end of `showRoll`, after the loop you wrote
 last step:
 
-```typescript-ignore
+```typescript
     let die = diceSprites[selected]
     die.x = 80
     die.y = 55

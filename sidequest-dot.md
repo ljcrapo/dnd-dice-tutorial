@@ -130,7 +130,7 @@ map. Dots. Everywhere.
 
 Count the dots in this one line from your `showSelect`:
 
-```typescript-ignore
+```typescript
 diceSprites[i].setFlag(SpriteFlag.Invisible, false)
 ```
 
@@ -145,7 +145,7 @@ Time to learn all three meanings, using lines **you already wrote**.
 
 Look near the top of your file:
 
-```typescript-ignore
+```typescript
 const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
 ```
 
@@ -156,7 +156,7 @@ going in.
 
 Your file reaches into chests all over the place:
 
-```typescript-ignore
+```typescript
 image.font8
 SpriteFlag.Invisible
 controller.A
@@ -175,7 +175,7 @@ like this is a **namespace**.)
 
 Find this line inside your first `for` loop:
 
-```typescript-ignore
+```typescript
 face.printCenter(diceNames[i], labelY[i], 15, image.font5)
 ```
 
@@ -190,7 +190,7 @@ before the dot**. Coders call these **methods**.
 
 Your file is full of them:
 
-```typescript-ignore
+```typescript
 bg.fill(15)
 diceFaces[i].clone()
 diceSprites[i].setFlag(SpriteFlag.Invisible, false)
@@ -204,7 +204,7 @@ needs no inputs, but the `()` still shouts "action!"
 
 One pattern left. Look inside your `game.onUpdate`:
 
-```typescript-ignore
+```typescript
 s.x = s.x + (target - s.x) * 0.3
 ```
 
@@ -259,13 +259,13 @@ Prediction first: does a **smaller** `y` move a sprite up, or down?
 
 Find this line inside `showSelect`:
 
-```typescript-ignore
+```typescript
 diceSprites[i].y = 55
 ```
 
 Change the `55` to `20` so it reads:
 
-```typescript-ignore
+```typescript
 diceSprites[i].y = 20
 ```
 
@@ -386,7 +386,7 @@ is there for a reason.
 
 Change the `20` back to `55`:
 
-```typescript-ignore
+```typescript
 diceSprites[i].y = 55
 ```
 
@@ -737,7 +737,7 @@ showSelect()
 Final boss: **two dots in one name**. You've been using one since
 Level 1:
 
-```typescript-ignore
+```typescript
 controller.A.onEvent(...)
 ```
 
@@ -993,7 +993,7 @@ Label each one: meaning **1** (reaching into a chest), **2** (an
 action), or **3** (a stat). Remember the order: parentheses first,
 then chest, then stat.
 
-```typescript-ignore
+```typescript
 bg.drawRect(60, 35, 40, 40, 1)
 image.font5
 die.x = 80
@@ -1019,7 +1019,7 @@ Decided? Check yourself:
 
 Five for five? Then take the bonus round — this line has **two** dots:
 
-```typescript-ignore
+```typescript
 diceSprites[i].setFlag(SpriteFlag.Invisible, i != selected)
 ```
 

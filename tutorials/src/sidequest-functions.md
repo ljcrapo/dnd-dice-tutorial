@@ -247,7 +247,7 @@ Prediction first: in `rollDie`, if you change the `return` line to
 
 Try it. Change the line to:
 
-```typescript-ignore
+```typescript
     return 20
 ```
 
@@ -257,7 +257,7 @@ a function `return`s is what pops out where it was called.
 
 Now change it **back**:
 
-```typescript-ignore
+```typescript
     return randint(1, diceSides[selected])
 ```
 
@@ -685,7 +685,7 @@ The skinny one-line arrow only works when the whole body is a single
 answer. The moment you need **more than one line**, the braces and
 `return` come back:
 
-```typescript-ignore
+```typescript
 // skinny suit: one line, the line IS the answer
 const double = (x: number) => x * 2
 
@@ -716,7 +716,7 @@ And if a function value fits in that slot... an **arrow** fits too.
 In the **B button event only**, change `function () {` so the event
 starts:
 
-```typescript-ignore
+```typescript
 controller.B.onEvent(ControllerButtonEvent.Pressed, () => {
 ```
 
@@ -876,7 +876,7 @@ showSelect()
 
 Five ways to write a function — and you've now used every one:
 
-```typescript-ignore
+```typescript
 function showSelect() { ... }              // 1. named declaration
 function showRoll(roll: number) { ... }    // 2. ...with a parameter
 function rollDie(): number { return ... }  // 3. ...with a return value

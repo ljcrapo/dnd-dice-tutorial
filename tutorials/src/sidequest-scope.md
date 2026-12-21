@@ -50,7 +50,7 @@ was it born in?**
 
 Find `rollDie` in your code and read it like a detective:
 
-```typescript-ignore
+```typescript
 function rollDie() {
     rolling = true
     showRollScreen()
@@ -81,7 +81,7 @@ it's reaching into one born somewhere else. More on that soon.
 
 Now the mystery. This exact line appears **twice** in your file:
 
-```typescript-ignore
+```typescript
 let die = diceSprites[selected]
 ```
 
@@ -104,7 +104,7 @@ Scroll to the **very bottom** of your file, below the `showSelect()`
 line. Out here you're outside **every** brace. On a new empty line,
 type:
 
-```typescript-ignore
+```typescript
 game.splash("" + roll)
 ```
 
@@ -237,14 +237,14 @@ showSelect()
 So why aren't **all** variables locals? Look at the top of your file,
 outside every brace:
 
-```typescript-ignore
+```typescript
 let selected = 0
 let mode = "select"
 ```
 
 ...and a bit further down, also outside everything:
 
-```typescript-ignore
+```typescript
 let rolling = false
 ```
 
@@ -286,7 +286,7 @@ No typing this step. Next step, we break something. On purpose.
 
 Time for the spookiest scope trick. Find your A button event:
 
-```typescript-ignore
+```typescript
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (!rolling) {
         mode = "roll"
@@ -304,7 +304,7 @@ Will the guard still work? Decide first.
 
 Now try it — add the line so the event reads:
 
-```typescript-ignore
+```typescript
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     let rolling = false
     if (!rolling) {
@@ -443,7 +443,7 @@ showSelect()
 **Delete the `let rolling = false` line** you added. The event goes
 back to exactly:
 
-```typescript-ignore
+```typescript
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (!rolling) {
         mode = "roll"
@@ -581,7 +581,7 @@ showSelect()
 One more place scope quietly saves you. Search your file for this
 pattern:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < diceSprites.length; i++) {
 ```
 

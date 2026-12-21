@@ -26,7 +26,7 @@ Your Level 2 dice menu is loaded. Press ▶ and check it still works:
 
 No typing yet. Look near the top of your code:
 
-```typescript-ignore
+```typescript
 let selected = 0
 ```
 
@@ -41,7 +41,7 @@ may hold — numbers, strings, true/false...
 Want to see the rulebook? **Hover your mouse over `mode`** — don't
 click, hover and wait a second. A popup appears:
 
-```typescript-ignore
+```typescript
 let mode: string
 ```
 
@@ -59,7 +59,7 @@ if we shove a **string** into it?
 Click on an empty line at the **very bottom** of your code, below the
 last `showSelect()`, and type:
 
-```typescript-ignore
+```typescript
 selected = "seven"
 ```
 
@@ -230,7 +230,7 @@ let label: string = "d6"
 
 No typing this step. Scroll up and look at this line:
 
-```typescript-ignore
+```typescript
 function showRoll(roll: number) {
 ```
 
@@ -410,7 +410,7 @@ showSelect()
 `let` has a sibling you've been using since Level 2. Top line of your
 code:
 
-```typescript-ignore
+```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 ```
 
@@ -423,7 +423,7 @@ new array?
 
 On an empty line at the very bottom, type:
 
-```typescript-ignore
+```typescript
 diceSides = [1, 2, 3]
 ```
 
@@ -677,7 +677,7 @@ showSelect()
 No typing — a detective step. Look at the top of your code and ask:
 *why `const` here, but `let` there?*
 
-```typescript-ignore
+```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 
 let selected = 0

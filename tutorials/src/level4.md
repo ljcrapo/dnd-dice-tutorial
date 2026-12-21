@@ -169,7 +169,7 @@ of the whole show. Scalpel ready?
 First cut. Inside `showRoll`, **delete the last three lines** — the
 ones that stamp the number:
 
-```typescript-ignore
+```typescript
     let face = diceFaces[selected].clone()
     face.printCenter("" + roll, numberY[selected], 15, image.font8)
     die.setImage(face)
@@ -285,13 +285,13 @@ showSelect()
 `showRoll` doesn't show a roll anymore — it shows the roll *screen*.
 Function names should tell the truth. Change its first line from:
 
-```typescript-ignore
+```typescript
 function showRoll(roll: number) {
 ```
 
 to:
 
-```typescript-ignore
+```typescript
 function showRollScreen() {
 ```
 
@@ -304,7 +304,7 @@ showRoll." Good eye, TypeScript — we fix that next step.
 
 #### ~ tutorialhint
 
-```typescript-ignore
+```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
 const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
@@ -407,7 +407,7 @@ From now on `rollDie` runs the whole show: set the stage → spin →
 wait → stop → reveal. Let's start it over. **Replace both lines**
 inside `rollDie` so it reads:
 
-```typescript-ignore
+```typescript
 function rollDie() {
     showRollScreen()
     let die = diceSprites[selected]
@@ -530,7 +530,7 @@ of the `let die` line and **drop it on the empty line** you made.
 
 The editor types:
 
-```typescript-ignore
+```typescript
 animation.runImageAnimation(mySprite, [], 500, false)
 ```
 
@@ -544,7 +544,7 @@ name. We fill every hole next step.
 
 #### ~ tutorialhint
 
-```typescript-ignore
+```typescript
 const diceSides = [4, 6, 8, 10, 12, 20]
 const diceNames = ["d4", "d6", "d8", "d10", "d12", "d20"]
 const diceFaces = [diceArt.d4, diceArt.d6, diceArt.d8, diceArt.d10, diceArt.d12, diceArt.d20]
@@ -889,7 +889,7 @@ showSelect()
 Open **Animation** again and drag the **`stop animations`** card onto
 an **empty line under** `pause(700)`. You get:
 
-```typescript-ignore
+```typescript
 animation.stopAnimation(animation.AnimationTypes.All, mySprite)
 ```
 
@@ -1279,7 +1279,7 @@ Now move the two old lines inside: select `mode = "roll"` and
 `rollDie()`, cut them (Ctrl+X), click the empty line between the
 if's braces, and paste (Ctrl+V). The event should be:
 
-```typescript-ignore
+```typescript
 controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     if (!rolling) {
         mode = "roll"
@@ -1414,7 +1414,7 @@ Open **Logic** and drag the **`and`** card onto an empty line inside
 the B event (press Enter at the end of the `if` line to make one).
 You get:
 
-```typescript-ignore
+```typescript
 true && true
 ```
 
@@ -1425,7 +1425,7 @@ it (Ctrl+X), select the old `mode == "roll"` inside the if's
 parentheses, and paste over it (Ctrl+V). Delete the leftover empty
 line. The if now reads:
 
-```typescript-ignore
+```typescript
     if (mode == "roll" && !rolling) {
 ```
 

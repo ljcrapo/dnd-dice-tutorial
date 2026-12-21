@@ -166,7 +166,7 @@ a picture we're allowed to scribble all over.
 Open the **Scene** category and drag the **`background image`** card
 onto the **empty line inside `showSelect`'s braces**:
 
-```typescript-ignore
+```typescript
 scene.backgroundImage()
 ```
 
@@ -180,7 +180,7 @@ let bg = scene.backgroundImage()
 
 Now add a second line under it:
 
-```typescript-ignore
+```typescript
 bg.fill(15)
 ```
 
@@ -226,7 +226,7 @@ Two quick jobs:
    the pick screen is the new welcome.
 2. On an empty line at the **very bottom** of your program, type:
 
-```typescript-ignore
+```typescript
 showSelect()
 ```
 
@@ -264,7 +264,7 @@ medium, `font12` big).
 
 Add these three lines inside `showSelect`, under `bg.fill(15)`:
 
-```typescript-ignore
+```typescript
 bg.printCenter("Pick your die", 15, 1, image.font8)
 bg.printCenter("d" + diceSides[selected], 50, 5, image.font12)
 bg.printCenter("< > choose    A roll", 100, 1, image.font5)
@@ -320,7 +320,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
 We already have an A event! Click the first `A` on your **new** line
 and change it to `left`, so it reads:
 
-```typescript-ignore
+```typescript
 controller.left.onEvent(ControllerButtonEvent.Pressed, ...
 ```
 
@@ -363,7 +363,7 @@ where ◀ must stay quiet. Time for the `if` block, as text.
 Open **Logic** and drag the **`if`** card onto the empty line inside
 your ◀ event. You get `if (true) {}`. Replace `true` with:
 
-```typescript-ignore
+```typescript
 mode == "select"
 ```
 
@@ -374,7 +374,7 @@ the classic TypeScript trap: `=` puts, `==` asks.
 
 Now put the scrolling inside the `if`'s braces:
 
-```typescript-ignore
+```typescript
 selected = selected - 1
 showSelect()
 ```
@@ -431,7 +431,7 @@ if the list ever grows, the wrap fixes itself.
 Add this `if` **between the minus line and `showSelect()`** (drag
 another Logic `if`, or type it):
 
-```typescript-ignore
+```typescript
 if (selected < 0) {
     selected = diceSides.length - 1
 }
@@ -489,7 +489,7 @@ to `right`. Then a Logic `if` inside, same `mode == "select"`
 question, and fill it in. Everything is the ◀ event in a mirror —
 **plus** 1, and the wrap checks "too big" instead of "too small":
 
-```typescript-ignore
+```typescript
 controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
     if (mode == "select") {
         selected = selected + 1
@@ -625,7 +625,7 @@ showSelect()
 Three `printCenter` lines inside `showRoll`, under its `bg.fill(15)` —
 same four slots as always: words, how far down, color, font.
 
-```typescript-ignore
+```typescript
 bg.printCenter("d" + diceSides[selected], 15, 1, image.font8)
 bg.printCenter("" + roll, 50, 7, image.font12)
 bg.printCenter("A roll again    B back", 100, 1, image.font5)
@@ -696,7 +696,7 @@ showSelect()
 This is the payoff of the whole level. Under `showRoll`'s closing
 `}`, type one more function:
 
-```typescript-ignore
+```typescript
 function rollDie() {
     let roll = randint(1, diceSides[selected])
     showRoll(roll)
@@ -712,7 +712,7 @@ set.** *That* is why we built the array.
 Now point **A** at it. Inside your A event, **delete both old lines**
 (`let roll...` and `game.splash...`) and put these instead:
 
-```typescript-ignore
+```typescript
 mode = "roll"
 rollDie()
 ```
@@ -791,13 +791,13 @@ closing `})` and the `showSelect()` line at the bottom**. It spawns as
 `A` again — change it to `B`. Then a Logic `if` inside, and this time
 the question is:
 
-```typescript-ignore
+```typescript
 mode == "roll"
 ```
 
 ...because B means "go back" only on the roll screen. Inside the `if`:
 
-```typescript-ignore
+```typescript
 mode = "select"
 showSelect()
 ```

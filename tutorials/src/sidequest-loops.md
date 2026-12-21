@@ -18,7 +18,7 @@ Welcome back, adventurer. No new game features today — this is a
 You've mastered the dot. Now look at your carousel game: the same
 spell appears in it again and again —
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < something; i++) {
 ```
 
@@ -35,7 +35,7 @@ jobs. Press ▶ and check your carousel still glides. Quest on.
 No typing this step — reading only. Find the sprite-making loop near
 the top of your code:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < diceFaces.length; i++) {
 ```
 
@@ -74,7 +74,7 @@ checks that passed: `i` was 0, 1, 2, 3, 4, 5. **Six laps, six dice.**
 So what *is* `i++`? It's shorthand. These three lines all do the exact
 same thing:
 
-```typescript-ignore
+```typescript
 i = i + 1
 i += 1
 i++
@@ -103,7 +103,7 @@ it out: spot 0 is... spot 2 is... spot 4 is... Got your guess?
 Now change the STEP in the sprite-making loop from `i++` to `i += 2`,
 so the line reads:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < diceFaces.length; i += 2) {
 ```
 
@@ -218,7 +218,7 @@ showSelect()
 A dice set missing its d20 is no dice set at all. Change the STEP back
 to `i++`, so the loop reads:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < diceFaces.length; i++) {
 ```
 
@@ -335,7 +335,7 @@ Remember — the counter now goes 0, 1, 2 and the check fails at 3.
 
 Change the CHECK in the sprite-making loop so the line reads:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < 3; i++) {
 ```
 
@@ -462,7 +462,7 @@ than any dragon. The `<`-with-`.length` pattern is the shield.
 
 Now restore the CHECK so the loop reads:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < diceFaces.length; i++) {
 ```
 
@@ -714,7 +714,7 @@ game.splash("Total sides: " + total)
 it everywhere? No typing this step — scroll up to the carousel loop
 inside `game.onUpdate` and look hard:
 
-```typescript-ignore
+```typescript
 for (let i = 0; i < diceSprites.length; i++) {
     let target = 80 + (i - selected) * 40
 ```
@@ -741,7 +741,7 @@ why your game chose the counting loop every single time.
 One sibling left — the wild one. `while` has **no counter and no
 array**. It keeps only one part of the machine: the CHECK.
 
-```typescript-ignore
+```typescript
 while (something is true) {
     keep doing this
 }
@@ -882,7 +882,7 @@ No typing this step — a warning instead, the kind old wizards give.
 
 Imagine your gold loop **without** the doubling line:
 
-```typescript-ignore
+```typescript
 while (gold < 100) {
     // nothing changes gold
 }

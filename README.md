@@ -11,11 +11,11 @@ certificate at the end.
 
 | Level | You build | Tutorial link |
 |---|---|---|
-| 1 | Roll a d6 on button A | [Start Level 1](https://arcade.makecode.com/#tutorial:https://makecode.com/_92ocrVKsd34s) |
-| 2 | Menu to pick any die (d4–d20) | [Start Level 2](https://arcade.makecode.com/#tutorial:https://makecode.com/_VxFRCsJHvXHD) |
-| 3 | Sliding sprite carousel | [Start Level 3](https://arcade.makecode.com/#tutorial:https://makecode.com/_CPt92yPd6Vpp) |
-| 4 | Tumbling roll animations | [Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_Cck52JJu0Xxw) |
-| 5 | The d% percentile roll | [Start Level 5](https://arcade.makecode.com/#tutorial:https://makecode.com/_6a63ULf24H3R) |
+| 1 | Roll a d6 on button A | [Start Level 1](https://arcade.makecode.com/#tutorial:https://makecode.com/_guADcjK2xU43) |
+| 2 | Menu to pick any die (d4–d20) | [Start Level 2](https://arcade.makecode.com/#tutorial:https://makecode.com/_RaM51xD7J9vP) |
+| 3 | Sliding sprite carousel | [Start Level 3](https://arcade.makecode.com/#tutorial:https://makecode.com/_Vji45V9r13gT) |
+| 4 | Tumbling roll animations | [Start Level 4](https://arcade.makecode.com/#tutorial:https://makecode.com/_dsvCKW5sfJu9) |
+| 5 | The d% percentile roll | [Start Level 5](https://arcade.makecode.com/#tutorial:https://makecode.com/_1CDH0e85LRaW) |
 
 The finished game is in `main.ts` (flash it with `./flash.sh`). Tutorial
 sources live in `tutorials/src/`; see `CLAUDE.md` for the full build and

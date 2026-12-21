@@ -186,7 +186,7 @@ exactly the same? That's the whole sport. Let's play.
 No typing yet — detective work first. Scroll to `showSelect` and
 `showRollScreen` and read how each one **starts**:
 
-```typescript-ignore
+```typescript
 // showSelect begins:
 let bg = scene.backgroundImage()
 bg.fill(15)
@@ -200,7 +200,7 @@ bg.printCenter(diceNames[selected], 10, 1, image.font8)
 
 And look lower — each one also prints a footer at the bottom:
 
-```typescript-ignore
+```typescript
 bg.printCenter("< > choose    A roll", 105, 1, image.font5)
 bg.printCenter("A roll again    B back", 105, 1, image.font5)
 ```
@@ -431,7 +431,7 @@ showSelect()
 Time to make `showSelect` use the helper. In `showSelect`, **delete
 these three lines** at the top:
 
-```typescript-ignore
+```typescript
 let bg = scene.backgroundImage()
 bg.fill(15)
 bg.printCenter("Pick your die", 10, 1, image.font8)
@@ -439,7 +439,7 @@ bg.printCenter("Pick your die", 10, 1, image.font8)
 
 ...and in their place, type **one** line, so the function starts:
 
-```typescript-ignore
+```typescript
 function showSelect() {
     let bg = drawScreen("Pick your die", "< > choose    A roll")
     bg.drawRect(60, 35, 40, 40, 1)
@@ -627,7 +627,7 @@ showSelect()
 **Delete this whole line** from `showSelect` (it's right under the
 `drawRect` line):
 
-```typescript-ignore
+```typescript
     bg.printCenter("< > choose    A roll", 105, 1, image.font5)
 ```
 
@@ -828,7 +828,7 @@ showSelect()
 `showRollScreen`'s turn. **Delete its first four lines** — the whole
 dance:
 
-```typescript-ignore
+```typescript
 let bg = scene.backgroundImage()
 bg.fill(15)
 bg.printCenter(diceNames[selected], 10, 1, image.font8)
@@ -1046,7 +1046,7 @@ proves it. Dramatically.
 Here's what DRY buys you. In `drawScreen` — and **only** there —
 change the fill line to color 12:
 
-```typescript-ignore
+```typescript
     bg.fill(12)
 ```
 
@@ -1226,7 +1226,7 @@ showSelect()
 Purple proved the point, but side quests leave the game the way they
 found it. In `drawScreen`, change the fill back:
 
-```typescript-ignore
+```typescript
     bg.fill(15)
 ```
 
@@ -1402,7 +1402,7 @@ No typing — one last piece of refactoring wisdom.
 Scroll into `rollPercent` and look near the bottom. There it is
 again...
 
-```typescript-ignore
+```typescript
 let bg = scene.backgroundImage()
 bg.printCenter("= " + total, 85, 1, image.font8)
 ```

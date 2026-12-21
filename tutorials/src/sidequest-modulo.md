@@ -33,7 +33,7 @@ After 12, the hand wraps around, so 13 o'clock **is** 1 o'clock.
 
 In TypeScript, that wrap is one symbol:
 
-```typescript-ignore
+```typescript
 13 % 12
 ```
 
@@ -50,7 +50,7 @@ remainder. Weird, but true.
 Time to test your clock math. Here are four remainders — all groups of
 6 this time. **Predict all four before you peek at the answers below.**
 
-```typescript-ignore
+```typescript
 7 % 6
 20 % 6
 6 % 6
@@ -438,7 +438,7 @@ Hold on. Tens digit... ones digit... you've met these before!
 Scroll up to your `rollPercent` function. In Level 5 you rolled two
 d10s and **glued** them into one number:
 
-```typescript-ignore
+```typescript
 let total = tensRoll * 10 + onesRoll
 ```
 
@@ -455,7 +455,7 @@ then turn the page.
 **Thought experiment only — don't change your code!** Here's how
 `rollPercent` *could* have worked, with one roll and the splitting kit:
 
-```typescript-ignore
+```typescript
 let total = randint(1, 100)
 let tensRoll = Math.floor(total / 10)
 let onesRoll = total % 10
@@ -480,7 +480,7 @@ all the time — "we did it this way; you could also do it that way."
 Now for the promised shrinking. Scroll to your button handlers near the
 bottom. Inside the **right** button's `if`, read these four lines:
 
-```typescript-ignore
+```typescript
 selected = selected + 1
 if (selected > diceSides.length - 1) {
     selected = 0
@@ -685,7 +685,7 @@ game.splash("ones: " + (74 % 10), "tens: " + Math.floor(74 / 10))
 
 The left button should be the same trick, right?
 
-```typescript-ignore
+```typescript
 (selected - 1) % diceSides.length
 ```
 

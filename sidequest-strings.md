@@ -69,7 +69,7 @@ If both quotes are the same, why have two? Time to find out.
 Make a prediction first: what happens if the text **itself** contains
 an apostrophe inside single quotes? Like this:
 
-```typescript-ignore
+```typescript
 'You're doomed'
 ```
 
@@ -217,7 +217,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
 
 Look at your announcement line:
 
-```typescript-ignore
+```typescript
 game.splash("You rolled " + roll + "!")
 ```
 
@@ -311,7 +311,7 @@ No code this step — a moment of coder wisdom instead.
 
 You now know two ways to build the same message:
 
-```typescript-ignore
+```typescript
 "You rolled " + roll + "!"
 `You rolled ${roll}!`
 ```
